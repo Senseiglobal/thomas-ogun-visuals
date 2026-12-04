@@ -1,4 +1,4 @@
-﻿/* Final responsive, typography, newsletter and performance pass */
+/* Final responsive, typography, newsletter and performance pass */
 :root{--tov-gold:#e1ad01;--tov-ink:#1c0b2a;--tov-cream:#fff3dc;--tov-lilac:#aa84bd;}
 html,body{max-width:100%;overflow-x:hidden;}
 body{word-break:normal;overflow-wrap:normal;}
@@ -308,6 +308,9 @@ body[data-page="creative-direction"] .creative-direction-role-list li::before{co
 /* Portfolio cards: remove the artificial narrow title measure and keep thumbnails focused on the subject. */
 body[data-page="portfolio"] .masonry-item>h2,body[data-page="portfolio"] .masonry-item>h2 a{max-width:none;text-wrap:balance;}
 body[data-page="portfolio"] .portfolio-cta-card .portfolio-cta-media img{object-position:center 42%;}
+/* Preserve the complete FilmSensePro and Echoes artwork thumbnails, including their typography and lower frame details. */
+body[data-page="index"] .media-filled img[src*="filmsensepro"],body[data-page="portfolio"] .portfolio-cta-card img[src*="filmsensepro"],body[data-page="press"] .press-project-card img[src*="filmsensepro"]{background:#07090a;object-fit:contain;object-position:center 58%;}
+body[data-page="auramanager"] .aura-hero-visual img{background:#07090a;object-fit:contain;object-position:center 58%;}
 body[data-page="portfolio"] .campaign-portfolio-card .campaign-card-media img{object-position:56% 42%;}
 @media(min-width:430px){body[data-page="portfolio"] .portfolio-cta-card>h2,body[data-page="portfolio"] .campaign-portfolio-card>h2{font-size:clamp(1.28rem,3.4vw,1.5rem);white-space:nowrap;text-wrap:nowrap;}}
 
@@ -343,3 +346,4 @@ body[data-page="exhibition"] .exhibition-register-section .callout{border:0;box-
   }
   body[data-page="exhibition"] #process-pattern-title .process-title-line{white-space:nowrap;}
 }
+
