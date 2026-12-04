@@ -100,7 +100,7 @@ document.addEventListener("DOMContentLoaded", () => {
         <details class="nav-dropdown">
           <summary${explorePages.has(currentFile) ? ' class="is-section-current"' : ""}>Explore</summary>
           <ul class="nav-dropdown-menu">
-            <li><a href="auramanager.html"${currentAttribute(currentFile === "auramanager.html")}>Aura Manager</a></li>
+            <li><a href="https://filmsensepro.lovable.app/" target="_blank" rel="noopener">FilmSensePro</a></li>
             <li><a href="service-inquiry.html"${currentAttribute(currentFile === "service-inquiry.html")}>Services &amp; Inquiry</a></li>
             <li><a href="professional-practice.html"${currentAttribute(currentFile === "professional-practice.html")}>Professional Practice</a></li>
             <li><a href="press.html"${currentAttribute(currentFile === "press.html")}>Press &amp; Curators</a></li>
@@ -211,9 +211,9 @@ document.addEventListener("DOMContentLoaded", () => {
       text: "Artwork previews, USD prices, secure collector and commercial licence checkout, plus both downloadable AR experiences."
     },
     {
-      title: "Aura Manager",
-      url: "auramanager.html",
-      text: "AI-powered creative thinking platform that turns rough ideas into documents, prompts, plans and production-ready content."
+      title: "FilmSensePro",
+      url: "https://filmsensepro.lovable.app/",
+      text: "Cinematic AI direction platform for planning, creating, directing and editing."
     },
     {
       title: "Cinematography",
@@ -266,10 +266,10 @@ document.addEventListener("DOMContentLoaded", () => {
       cta: "Open Exhibition"
     },
     {
-      keys: ["aura", "manager", "tool", "platform", "asset", "lyrics", "script"],
-      reply: "Aura Manager is Thomas Ogun's creative technology case study. It shows how an early idea became a practical AI-assisted platform for planning, writing and production-ready creative output.",
-      url: "auramanager.html",
-      cta: "Open Aura Manager"
+      keys: ["film sense pro", "filmsensepro", "aura", "manager", "tool", "platform", "asset", "lyrics", "script"],
+      reply: "FilmSensePro is Thomas Ogun's cinematic AI direction platform for planning, creating, directing and editing.",
+      url: "https://filmsensepro.lovable.app/",
+      cta: "Open FilmSensePro"
     },
     {
       keys: ["video", "film", "cinema", "cinematography", "music"],
@@ -396,7 +396,7 @@ document.addEventListener("DOMContentLoaded", () => {
         <p class="eyebrow">Search</p>
         <h2 id="search-title">Find a page or project</h2>
         <label class="sr-only" for="site-search-input">Search the portfolio</label>
-        <input id="site-search-input" type="search" placeholder="Try Aura Manager, exhibition, AR, cinematography..." data-search-input>
+        <input id="site-search-input" type="search" placeholder="Try FilmSensePro, exhibition, AR, cinematography..." data-search-input>
         <div class="search-results" data-search-results></div>
       </div>
     `;
@@ -871,3 +871,4 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 });
+
