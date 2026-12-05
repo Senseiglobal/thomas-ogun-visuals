@@ -10,6 +10,63 @@ document.addEventListener("DOMContentLoaded", () => {
   const nav = document.querySelector(".nav");
   const themeStorageKey = "thomasOgunVisualsTheme";
 
+  // Offer translation explicitly: do not send a visitor's URL, form data or
+  // preferred language to a translation provider on page load.
+  if (header && !location.hostname.endsWith(".translate.goog")) {
+    const languages = {
+      en: ["English", "Language", "Original English page"],
+      es: ["Español", "Idioma", "Leer en español con Google Translate"],
+      fr: ["Français", "Langue", "Lire en français avec Google Traduction"],
+      zh: ["简体中文", "语言", "使用 Google 翻译阅读简体中文版"],
+      ru: ["Русский", "Язык", "Читать на русском с помощью Google Переводчика"]
+    };
+    let saved;
+    try { saved = localStorage.getItem("tov-reading-language"); } catch {}
+    const preferred = Object.hasOwn(languages, saved) ? saved :
+      (navigator.languages || [navigator.language]).map(tag => tag.split("-")[0])
+        .find(code => Object.hasOwn(languages, code)) || "en";
+    const picker = document.createElement("details");
+    picker.className = "reading-language shell notranslate";
+    picker.translate = false;
+    const summary = document.createElement("summary");
+    summary.lang = preferred;
+    summary.textContent = "◎ " + languages[preferred][1];
+    picker.append(summary);
+    const links = document.createElement("div");
+    for (const [code, [name, , label]] of Object.entries(languages)) {
+      const link = document.createElement("a");
+      link.lang = code === "zh" ? "zh-Hans" : code;
+      link.textContent = code === "en" ? name + " · Original" : label;
+      link.className = "text-link";
+      link.href = location.href;
+      if (code !== "en") {
+        const publicPage = new URL(location.pathname, "https://thomasogunvisuals.com");
+        publicPage.hash = location.hash;
+        const target = new URL("https://translate.google.com/translate");
+        target.search = new URLSearchParams({ sl: "en", tl: code === "zh" ? "zh-CN" : code, u: publicPage.href });
+        link.href = target.href;
+        link.referrerPolicy = "no-referrer";
+      }
+      link.addEventListener("click", () => {
+        try { localStorage.setItem("tov-reading-language", code); } catch {}
+      });
+      links.append(link);
+    }
+    picker.append(links);
+    const main = document.querySelector("main");
+    if (main) {
+      main.prepend(picker);
+      const clearHeader = () => {
+        const top = picker.getBoundingClientRect().top + window.scrollY;
+        const clearance = getComputedStyle(header).position === "fixed"
+          ? Math.max(0, header.offsetHeight - top) : 0;
+        picker.style.paddingTop = (Math.ceil(clearance) + 4) + "px";
+      };
+      clearHeader();
+      if (window.ResizeObserver) new ResizeObserver(clearHeader).observe(header);
+    }
+  }
+
   const ensureBrandMarks = () => {
     document.querySelectorAll("a.brand").forEach(brand => {
       if (brand.querySelector(".brand-mark")) return;
