@@ -36,7 +36,9 @@ document.addEventListener("DOMContentLoaded", () => {
     for (const [code, [name, , label]] of Object.entries(languages)) {
       const link = document.createElement("a");
       link.lang = code === "zh" ? "zh-Hans" : code;
-      link.textContent = code === "en" ? name + " · Original" : label;
+      link.textContent = name;
+      link.title = label;
+      link.setAttribute("aria-label", name + ": " + label);
       link.className = "text-link";
       link.href = location.href;
       if (code !== "en") {
@@ -52,6 +54,9 @@ document.addEventListener("DOMContentLoaded", () => {
       });
       links.append(link);
     }
+    const note = document.createElement("small");
+    note.textContent = "Translations by Google Translate";
+    links.append(note);
     picker.append(links);
     const main = document.querySelector("main");
     if (main) {
