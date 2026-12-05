@@ -148,15 +148,15 @@ body[data-page="index"] .home-illustration-feature-copy{max-width:34rem;}
 body[data-page="index"] .home-illustration-feature-copy h2{max-width:12ch;}
 body[data-page="index"] .home-illustration-feature-copy>p:not(.eyebrow){max-width:34rem;}
 body[data-page="index"] .home-illustration-feature-copy .text-link{display:inline-flex;margin-top:clamp(.9rem,2vw,1.4rem);}
-body[data-page="index"] .home-illustration-stack{display:block;isolation:isolate;margin-inline:auto;max-width:500px;min-height:clamp(320px,38vw,480px);position:relative;text-decoration:none;width:100%;}
-body[data-page="index"] .home-illustration-stack-card{background:var(--brand-plum-soft);border:1px solid rgba(255,245,225,.28);border-radius:14px;box-shadow:0 5px 12px rgba(5,2,10,.25);display:block;inset:13%;overflow:hidden;position:absolute;transition:transform 360ms ease,box-shadow 360ms ease;}
-body[data-page="index"] .home-illustration-stack-card img{display:block;height:100%;object-fit:cover;width:100%;}
-body[data-page="index"] .home-illustration-stack-card-back{transform:rotate(7deg) translate(6%,4%);z-index:1;}
-body[data-page="index"] .home-illustration-stack-card-middle{transform:rotate(-5deg) translate(-4%,2%);z-index:2;}
+body[data-page="index"] .home-illustration-stack{display:block;isolation:isolate;margin-inline:auto;aspect-ratio:1;position:relative;text-decoration:none;width:100%;}
+body[data-page="index"] .home-illustration-stack-card{background:var(--brand-plum-soft);border:1px solid rgba(255,245,225,.28);border-radius:14px;box-shadow:0 5px 12px rgba(5,2,10,.25);display:block;inset:6.5%;overflow:hidden;position:absolute;transition:transform 360ms ease,box-shadow 360ms ease;}
+body[data-page="index"] .home-illustration-stack-card img{display:block;height:100%;object-fit:contain;width:100%;}
+body[data-page="index"] .home-illustration-stack-card-back{transform:rotate(5deg) translate(1.5%,1%);z-index:1;}
+body[data-page="index"] .home-illustration-stack-card-middle{transform:rotate(-4deg) translate(-1.5%,.5%);z-index:2;}
 body[data-page="index"] .home-illustration-stack-card-front{z-index:3;}
 body[data-page="index"] .home-illustration-stack-card-front::after{background:linear-gradient(180deg,transparent 52%,rgba(8,3,15,.82));content:"";inset:0;pointer-events:none;position:absolute;}
 body[data-page="index"] .home-illustration-stack-label{bottom:clamp(1rem,3vw,1.7rem);color:var(--brand-cream);font-size:clamp(1.1rem,2vw,1.55rem);font-weight:800;left:clamp(1rem,3vw,1.7rem);letter-spacing:-.025em;position:absolute;z-index:1;}
-@media(hover:hover){body[data-page="index"] .home-illustration-stack:hover .home-illustration-stack-card-front{transform:translateY(-3px)}body[data-page="index"] .home-illustration-stack:hover .home-illustration-stack-card-back{transform:rotate(8deg) translate(6%,4%)}}
+@media(hover:hover){body[data-page="index"] .home-illustration-stack:hover .home-illustration-stack-card-front{transform:translateY(-3px)}body[data-page="index"] .home-illustration-stack:hover .home-illustration-stack-card-back{transform:rotate(6deg) translate(1.5%,1%)}}
 
 body[data-page="illustration-and-book-design"] .illustration-archive-hero{background:var(--brand-plum);color:var(--brand-cream);min-height:clamp(430px,63svh,700px);display:flex;align-items:flex-end;}
 body[data-page="illustration-and-book-design"] .illustration-archive-hero .shell{padding-bottom:clamp(3.5rem,8vw,7rem);}
@@ -190,8 +190,8 @@ body[data-page="illustration-and-book-design"] .character-study-figure img{displ
 body[data-page="illustration-and-book-design"] .character-study-figure figcaption{color:var(--muted);font-size:.82rem;padding:.85rem 1rem;}
 body[data-page="illustration-and-book-design"] .illustration-archive-next{background:var(--brand-plum-soft);color:var(--brand-cream);}
 body[data-page="illustration-and-book-design"] .illustration-archive-next :is(h2,p){color:inherit;}
-@media(max-width:900px){body[data-page="index"] .home-illustration-feature-grid{grid-template-columns:minmax(0,1fr);}body[data-page="index"] .home-illustration-feature-copy{max-width:42rem;}body[data-page="index"] .home-illustration-stack{max-width:460px;}body[data-page="illustration-and-book-design"] .illustration-proof-note{grid-template-columns:1fr;}body[data-page="illustration-and-book-design"] .illustration-proof-note .text-link{justify-self:start;white-space:normal;}}
-@media(max-width:640px){body[data-page="index"] .home-illustration-stack{min-height:calc(100vw - 32px);max-width:none;}body[data-page="index"] .home-illustration-stack-card-back{transform:rotate(5deg) translate(4%,3%);}body[data-page="index"] .home-illustration-stack-card-middle{transform:rotate(-4deg) translate(-3%,2%);}body[data-page="illustration-and-book-design"] .illustration-gallery,body[data-page="illustration-and-book-design"] .illustration-contribution-grid{grid-template-columns:minmax(0,1fr);}body[data-page="illustration-and-book-design"] .illustration-gallery-item img{aspect-ratio:1;}body[data-page="illustration-and-book-design"] .illustration-archive-hero{min-height:clamp(440px,72svh,620px);}}
+@media(max-width:900px){body[data-page="index"] .home-illustration-feature-grid{grid-template-columns:minmax(0,1fr);}body[data-page="index"] .home-illustration-feature-copy{max-width:42rem;}body[data-page="illustration-and-book-design"] .illustration-proof-note{grid-template-columns:1fr;}body[data-page="illustration-and-book-design"] .illustration-proof-note .text-link{justify-self:start;white-space:normal;}}
+@media(max-width:640px){body[data-page="illustration-and-book-design"] .illustration-gallery,body[data-page="illustration-and-book-design"] .illustration-contribution-grid{grid-template-columns:minmax(0,1fr);}body[data-page="illustration-and-book-design"] .illustration-gallery-item img{aspect-ratio:1;}body[data-page="illustration-and-book-design"] .illustration-archive-hero{min-height:clamp(440px,72svh,620px);}}
 
 /* Dedicated artwork and emerging game pages keep evidence close to the work. */
 body[data-page="artwork-case-study"] .artwork-case-hero{background:var(--brand-plum);color:var(--brand-cream);padding-block:clamp(4rem,10vw,8rem);}

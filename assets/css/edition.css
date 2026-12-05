@@ -49,6 +49,7 @@ html[data-theme] body[data-page="index"] .home-editorial-grid .project-card:firs
 html[data-theme] body[data-page="index"] .home-editorial-grid .project-card h3{font-size:clamp(1.6rem,3vw,3rem);max-width:none}
 html[data-theme] body[data-page="index"] :is(.home-featured-video .shell,.home-illustration-feature-grid){display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);align-items:center;gap:clamp(1.5rem,4vw,4rem)}
 body[data-page=index] .home-illustration-stack{order:-1}
+@media(min-width:901px){html[data-theme] body[data-page=index] .home-illustration-feature .home-illustration-feature-grid{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr)}}
 html[data-theme] body[data-page=index] .home-featured-video-link{text-align:left}
 html[data-theme] body[data-page=index] .home-video-frame{border:0}
 @media(max-width:760px){
