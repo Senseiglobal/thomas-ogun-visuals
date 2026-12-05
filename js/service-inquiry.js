@@ -167,7 +167,7 @@ document.addEventListener("DOMContentLoaded", () => {
       _subject: `${qualification.qualified ? "Priority" : "Standard"} Project Inquiry | ${values.project_package} | ${values.name}`,
       _template: "table",
       _captcha: "false",
-      _url: "https://thomasogunvisuals.com/service-inquiry.html",
+      _url: "https://thomasogunvisuals.com/service-inquiry/",
       _autoresponse: "Thank you for your project inquiry. Your brief has been received by Thomas Ogun Visuals and Gayatek Nation & Media. We review briefs Monday to Friday and will reply within 24 to 48 hours if the project aligns. Standard projects begin after scope approval, a signed agreement and a 50% deposit. Please keep this email as your submission confirmation. Thomas Ogun Visuals"
     };
 

@@ -39,10 +39,10 @@
 }
 .work-grid > .work-card > :not(.work-media) {margin-inline:var(--card-pad)}
 .work-grid > .work-card > :first-child:not(.work-media),.work-grid .work-media + .work-label {padding-top:var(--card-pad)}
-.work-card[href="exhibition.html"] {--focus:50% 68%}
-.work-card[href="the-ancestral-being.html"] {--focus:52% 50%}
-.work-card[href="creative-direction.html"] {--focus:50% 27%}
-.work-card[href="album-campaign-direction.html"] {--focus:55% 50%}
+.work-card[href="/exhibition/"] {--focus:50% 68%}
+.work-card[href="/the-ancestral-being/"] {--focus:52% 50%}
+.work-card[href="/creative-direction/"] {--focus:50% 27%}
+.work-card[href="/album-campaign-direction/"] {--focus:55% 50%}
 .work-media.protected-artwork-preview::before { content: none; }
 /* Match the portfolio row to the official film plate, not the plate to a crop. */
 body[data-page=portfolio] .work-card .work-media{aspect-ratio:1706/922}

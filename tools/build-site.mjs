@@ -18,6 +18,12 @@ fs.mkdirSync(outputDir, { recursive: true });
 
 for (const entry of fs.readdirSync(projectRoot, { withFileTypes: true })) {
   const publicEntries = ["assets", "css", "js", "documents", "CNAME", "favicon.png", "robots.txt", "sitemap.xml"];
+  const route = entry.isDirectory() && fs.existsSync(path.join(projectRoot, entry.name + ".html")) && fs.existsSync(path.join(projectRoot, entry.name, "index.html"));
+  if (route) {
+    fs.mkdirSync(path.join(outputDir, entry.name));
+    fs.copyFileSync(path.join(projectRoot, entry.name, "index.html"), path.join(outputDir, entry.name, "index.html"));
+    continue;
+  }
   if (!publicEntries.includes(entry.name) && !entry.name.endsWith(".html")) continue;
   fs.cpSync(
     path.join(projectRoot, entry.name),

@@ -78,41 +78,41 @@ document.addEventListener("DOMContentLoaded", () => {
   const configurePrimaryNavigation = () => {
     if (!navMenu) return;
 
-    const currentFile = decodeURIComponent(window.location.pathname.split("/").pop() || "index.html").toLowerCase();
+    const currentFile = window.location.pathname.replace(/\/index\.html$/, "/").toLowerCase();
     const workPages = new Set([
-      "portfolio.html",
-      "album-campaign-direction.html",
-      "creative-direction.html",
-      "editorial-design-gallery.html",
-      "traditional-pencil-art.html",
-      "cinematography.html"
+      "/portfolio/",
+      "/album-campaign-direction/",
+      "/creative-direction/",
+      "/editorial-design-gallery/",
+      "/traditional-pencil-art/",
+      "/cinematography/"
     ]);
-    const exhibitionPages = new Set(["exhibition.html", "exhibition-catalogue.html"]);
-    const explorePages = new Set(["auramanager.html", "professional-practice.html", "press.html", "artwork-licensing.html", "service-inquiry.html"]);
+    const exhibitionPages = new Set(["/exhibition/", "/exhibition-catalogue/"]);
+    const explorePages = new Set(["/auramanager/", "/professional-practice/", "/press/", "/artwork-licensing/", "/service-inquiry/"]);
     const currentAttribute = isCurrent => isCurrent ? ' aria-current="page"' : "";
 
     navMenu.innerHTML = `
-      <li><a href="index.html"${currentAttribute(currentFile === "index.html")}>Home</a></li>
-      <li><a href="about.html"${currentAttribute(currentFile === "about.html")}>About</a></li>
-      <li><a href="portfolio.html"${workPages.has(currentFile) ? ' class="is-section-current"' : ""}${currentAttribute(currentFile === "portfolio.html")}>Selected Work</a></li>
-      <li><a href="exhibition.html"${exhibitionPages.has(currentFile) ? ' class="is-section-current"' : ""}${currentAttribute(currentFile === "exhibition.html")}>Exhibition</a></li>
+      <li><a href="/"${currentAttribute(currentFile === "/")}>Home</a></li>
+      <li><a href="/about/"${currentAttribute(currentFile === "/about/")}>About</a></li>
+      <li><a href="/portfolio/"${workPages.has(currentFile) ? ' class="is-section-current"' : ""}${currentAttribute(currentFile === "/portfolio/")}>Selected Work</a></li>
+      <li><a href="/exhibition/"${exhibitionPages.has(currentFile) ? ' class="is-section-current"' : ""}${currentAttribute(currentFile === "/exhibition/")}>Exhibition</a></li>
       <li class="nav-more-item">
         <details class="nav-dropdown">
           <summary${explorePages.has(currentFile) ? ' class="is-section-current"' : ""}>Explore</summary>
           <ul class="nav-dropdown-menu">
-            <li><a href="creative-technology.html">Creative Technology</a></li>
-            <li><a href="filmsensepro.html"${currentAttribute(currentFile === "filmsensepro.html")}>FilmSense Pro</a></li>
-            <li><a href="niger-delta-universe.html">Niger Delta Universe</a></li>
-            <li><a href="illustration-and-book-design.html">Illustration and book design</a></li>
-            <li><a href="education.html">Education</a></li>
-            <li><a href="service-inquiry.html"${currentAttribute(currentFile === "service-inquiry.html")}>Services &amp; Inquiry</a></li>
-            <li><a href="professional-practice.html"${currentAttribute(currentFile === "professional-practice.html")}>Professional Practice</a></li>
-            <li><a href="press.html"${currentAttribute(currentFile === "press.html")}>Press &amp; Curators</a></li>
-            <li><a href="artwork-licensing.html"${currentAttribute(currentFile === "artwork-licensing.html")}>Artwork Shop</a></li>
+            <li><a href="/creative-technology/">Creative Technology</a></li>
+            <li><a href="/filmsensepro/"${currentAttribute(currentFile === "/filmsensepro/")}>FilmSense Pro</a></li>
+            <li><a href="/niger-delta-universe/">Niger Delta Universe</a></li>
+            <li><a href="/illustration-and-book-design/">Illustration and book design</a></li>
+            <li><a href="/education/">Education</a></li>
+            <li><a href="/service-inquiry/"${currentAttribute(currentFile === "/service-inquiry/")}>Services &amp; Inquiry</a></li>
+            <li><a href="/professional-practice/"${currentAttribute(currentFile === "/professional-practice/")}>Professional Practice</a></li>
+            <li><a href="/press/"${currentAttribute(currentFile === "/press/")}>Press &amp; Curators</a></li>
+            <li><a href="/artwork-licensing/"${currentAttribute(currentFile === "/artwork-licensing/")}>Artwork Shop</a></li>
           </ul>
         </details>
       </li>
-      <li><a href="contact.html"${currentAttribute(currentFile === "contact.html")}>Contact</a></li>
+      <li><a href="/contact/"${currentAttribute(currentFile === "/contact/")}>Contact</a></li>
     `;
 
     document.addEventListener("click", event => {
@@ -136,10 +136,10 @@ document.addEventListener("DOMContentLoaded", () => {
       const list = navigateHeading?.nextElementSibling;
       if (!list) return;
 
-      let licensingItem = list.querySelector('a[href="artwork-licensing.html"]')?.closest("li");
-      const contactItem = list.querySelector('a[href="contact.html"]')?.closest("li");
+      let licensingItem = list.querySelector('a[href="/artwork-licensing/"]')?.closest("li");
+      const contactItem = list.querySelector('a[href="/contact/"]')?.closest("li");
 
-      const artworkShortcut = footer.querySelector('a[href="#shop-artworks"], a[href="artwork-licensing.html#shop-artworks"]');
+      const artworkShortcut = footer.querySelector('a[href="#shop-artworks"], a[href="/artwork-licensing/#shop-artworks"]');
 
       if (artworkShortcut) {
         licensingItem?.remove();
@@ -148,19 +148,19 @@ document.addEventListener("DOMContentLoaded", () => {
         licensingItem.querySelector("a").textContent = "Artwork Shop";
       } else {
         licensingItem = document.createElement("li");
-        licensingItem.innerHTML = '<a href="artwork-licensing.html">Artwork Shop</a>';
+        licensingItem.innerHTML = '<a href="/artwork-licensing/">Artwork Shop</a>';
         list.insertBefore(licensingItem, contactItem || null);
       }
 
-      if (!list.querySelector('a[href="press.html"]')) {
+      if (!list.querySelector('a[href="/press/"]')) {
         const pressItem = document.createElement("li");
-        pressItem.innerHTML = '<a href="press.html">Press &amp; Curators</a>';
+        pressItem.innerHTML = '<a href="/press/">Press &amp; Curators</a>';
         list.insertBefore(pressItem, licensingItem || contactItem || null);
       }
 
-      if (!list.querySelector('a[href="service-inquiry.html"]')) {
+      if (!list.querySelector('a[href="/service-inquiry/"]')) {
         const servicesItem = document.createElement("li");
-        servicesItem.innerHTML = '<a href="service-inquiry.html">Services &amp; Inquiry</a>';
+        servicesItem.innerHTML = '<a href="/service-inquiry/">Services &amp; Inquiry</a>';
         list.insertBefore(servicesItem, contactItem || null);
       }
     });
@@ -215,175 +215,175 @@ document.addEventListener("DOMContentLoaded", () => {
   applyTheme(getStoredTheme());
 
   const siteSearchItems = [
-    {title:"Thomas Ogun Visuals",url:"index.html",text:"Studio homepage and selected projects."},
-    {title:"Niger Delta Universe",url:"niger-delta-universe.html",text:"Original story world and setting for Echoes of Existence."},
-    {title:"Album Campaign Direction",url:"album-campaign-direction.html",text:"Vorstar’s OMO campaign, music video and visual identity."},
-    {title:"Traditional Pencil Art",url:"traditional-pencil-art.html",text:"Graphite drawings and observational studies."},
-    {title:"Editorial Design Gallery",url:"editorial-design-gallery.html",text:"Artist identities, illustration and album artwork."},
-    {title:"HARD LIFE",url:"creative-direction.html#hard-life",text:"Remote creative direction for K. FLOW. Music video in development."},
-    {title:"Creative Technology",url:"creative-technology.html",text:"FilmSense Pro, creative planning tools and game development."},
-    {"title":"Aura Manager","url":"portfolio.html#aura-manager","text":"Creative workspace for ideas, briefs and drafts. Currently under maintenance."},
-    {"title":"Echoes of Existence","url":"echoes-of-existence.html","text":"Original African mythological fantasy written and directed by Thomas Ogun."},
-    {"title":"From Prompt to Cinema","url":"education.html","text":"Student practice workbook, shot continuity, directing, sound and editing."},
-    {"title":"Prehistoric Survival Game","url":"prehistoric-survival-game.html","text":"Interactive project in pre-production."},
-    {"title":"The Gods Eyes","url":"the-gods-eyes.html","text":"Art and augmented reality."},
-    {"title":"The Ancestral Being","url":"the-ancestral-being.html","text":"Art and augmented reality."},
-    {"title":"Illustration and Book Design","url":"illustration-and-book-design.html","text":"Publishing and character design."},
+    {title:"Thomas Ogun Visuals",url:"/",text:"Studio homepage and selected projects."},
+    {title:"Niger Delta Universe",url:"/niger-delta-universe/",text:"Original story world and setting for Echoes of Existence."},
+    {title:"Album Campaign Direction",url:"/album-campaign-direction/",text:"Vorstar’s OMO campaign, music video and visual identity."},
+    {title:"Traditional Pencil Art",url:"/traditional-pencil-art/",text:"Graphite drawings and observational studies."},
+    {title:"Editorial Design Gallery",url:"/editorial-design-gallery/",text:"Artist identities, illustration and album artwork."},
+    {title:"HARD LIFE",url:"/creative-direction/#hard-life",text:"Remote creative direction for K. FLOW. Music video in development."},
+    {title:"Creative Technology",url:"/creative-technology/",text:"FilmSense Pro, creative planning tools and game development."},
+    {"title":"Aura Manager","url":"/portfolio/#aura-manager","text":"Creative workspace for ideas, briefs and drafts. Currently under maintenance."},
+    {"title":"Echoes of Existence","url":"/echoes-of-existence/","text":"Original African mythological fantasy written and directed by Thomas Ogun."},
+    {"title":"From Prompt to Cinema","url":"/education/","text":"Student practice workbook, shot continuity, directing, sound and editing."},
+    {"title":"Prehistoric Survival Game","url":"/prehistoric-survival-game/","text":"Interactive project in pre-production."},
+    {"title":"The Gods Eyes","url":"/the-gods-eyes/","text":"Art and augmented reality."},
+    {"title":"The Ancestral Being","url":"/the-ancestral-being/","text":"Art and augmented reality."},
+    {"title":"Illustration and Book Design","url":"/illustration-and-book-design/","text":"Publishing and character design."},
     {
       title: "Selected Work",
-      url: "portfolio.html",
+      url: "/portfolio/",
       text: "Visual art, AR installations, cinematography, creative direction and portraits."
     },
     {
       title: "Identity & Spirituality",
-      url: "exhibition.html",
+      url: "/exhibition/",
       text: "Exhibition overview, physical artworks, AR experiences, catalogue and process documentation."
     },
     {
       title: "Identity and Spirituality Catalogue",
-      url: "exhibition-catalogue.html",
+      url: "/exhibition-catalogue/",
       text: "Museum-style catalogue with chapters, artwork entries, AR documentation, curatorial essay and checklist."
     },
     {
       title: "Artwork Shop",
-      url: "artwork-licensing.html",
+      url: "/artwork-licensing/",
       text: "Artwork previews, USD prices, secure collector and commercial licence checkout, plus both downloadable AR experiences."
     },
     {
       title: "FilmSense Pro",
-      url: "filmsensepro.html",
+      url: "/filmsensepro/",
       text: "Thomas Ogun’s original AI filmmaking system for cinematic direction, treatment development and shot planning."
     },
     {
       title: "Cinematography",
-      url: "cinematography.html",
+      url: "/cinematography/",
       text: "Camera-led music film and campaign work connecting Nigeria and South Africa."
     },
     {
       title: "Creative Direction",
-      url: "creative-direction.html",
+      url: "/creative-direction/",
       text: "Campaigns, album artwork, brand identity, music projects and visual strategy."
     },
     {
       title: "Professional Practice",
-      url: "professional-practice.html",
+      url: "/professional-practice/",
       text: "Archive, publications, press, collaborations, technical research and documentation."
     },
     {
       title: "Press & Curatorial Information",
-      url: "press.html",
+      url: "/press/",
       text: "Critic and curator overview, selected projects, artist CV, exhibition catalogue, credits and review enquiries."
     },
     {
       title: "About",
-      url: "about.html",
+      url: "/about/",
       text: "Creative journey from music production and Beat234 to drawing, film and augmented reality."
     },
     {
       title: "Contact",
-      url: "contact.html",
+      url: "/contact/",
       text: "Email, phone, location, social links and collaboration enquiries."
     },
     {
       title: "Services & Project Inquiry",
-      url: "service-inquiry.html",
+      url: "/service-inquiry/",
       text: "Creative services, indicative project ranges and the studio project brief."
     }
   ];
 
   const conciergeReplies = [
-    {keys:["unreleased","spoiler","screenplay download","full screenplay","private documents","recommendation letters"],reply:"Only the approved film description and public excerpt are available here. The production archive and private records are not shared.",url:"echoes-of-existence.html",cta:"View the public film page"},
-    {keys:["creative journey","creative background","career","beat234","music production","artistic foundations"],reply:"Thomas founded Beat234.com in 2015 to connect producers with artists. Drawing and illustration underpin his visual work; music, film editing and augmented reality bring timing and movement into it.",url:"about.html",cta:"Read the artist’s story"},
-    {keys:["hard life","K. FLOW","remote direction"],reply:"HARD LIFE is a music video in development for K. FLOW. Thomas is shaping the treatment and visual direction remotely between Nigeria and the United Kingdom.",url:"creative-direction.html#hard-life",cta:"View HARD LIFE"},
-    {keys:["game development","prehistoric","survival game"],reply:"The Prehistoric Survival Game is in pre-production. The current work focuses on its world, visual direction and interactive storytelling.",url:"prehistoric-survival-game.html",cta:"Explore the game concept"},
-    {keys:["christmas story","book design","book interiors","character design"],reply:"Thomas illustrated Tonyola Eke’s A Christmas Story. His illustration portfolio also includes nonfiction book interiors and character design.",url:"illustration-and-book-design.html",cta:"See the illustrations"},
-    {keys:["filmsense pro","film sense pro","filmsensepro","directing system"],reply:"Thomas Ogun created and developed FilmSense Pro to plan treatments and shots. He used it on Echoes of Existence. His From Prompt to Cinema masterclass explores shot development and sequencing.",url:"filmsensepro.html",cta:"Explore FilmSense Pro"},
-    {keys:["aura","aura manager"],reply:"Aura Manager is a creative planning workspace for ideas, briefs and drafts. It is currently under maintenance.",url:"portfolio.html#aura-manager",cta:"View portfolio note"},
-    {keys:["selected work","project priorities","featured projects","current projects"],reply:"Start with Echoes of Existence and FilmSense Pro, then explore Traditional Pencil Art, Album Campaign Direction and Editorial Identity System.",url:"portfolio.html",cta:"Browse selected work"},
-    {keys:["echoes","echoes of existence"],reply:"Thomas Ogun created the story and characters and wrote and directs this independent African mythological fantasy. The film explores compassion, sacrifice and identity. Scenes 1 and 2 are complete.",url:"echoes-of-existence.html",cta:"View the film"},
-    {keys:["niger delta universe","original intellectual property"],reply:"The Niger Delta Universe is Thomas Ogun’s original story world. Echoes of Existence is a film within it.",url:"niger-delta-universe.html",cta:"Explore the universe"},
-    {keys:["masterclass","education","from prompt to cinema","workbook"],reply:"Thomas developed From Prompt to Cinema from his directing practice. Its workbook teaches visual continuity, camera choices and editing with off-screen sound. The exercises are for private study.",url:"education.html",cta:"Explore education"},
+    {keys:["unreleased","spoiler","screenplay download","full screenplay","private documents","recommendation letters"],reply:"Only the approved film description and public excerpt are available here. The production archive and private records are not shared.",url:"/echoes-of-existence/",cta:"View the public film page"},
+    {keys:["creative journey","creative background","career","beat234","music production","artistic foundations"],reply:"Thomas founded Beat234.com in 2015 to connect producers with artists. Drawing and illustration underpin his visual work; music, film editing and augmented reality bring timing and movement into it.",url:"/about/",cta:"Read the artist’s story"},
+    {keys:["hard life","K. FLOW","remote direction"],reply:"HARD LIFE is a music video in development for K. FLOW. Thomas is shaping the treatment and visual direction remotely between Nigeria and the United Kingdom.",url:"/creative-direction/#hard-life",cta:"View HARD LIFE"},
+    {keys:["game development","prehistoric","survival game"],reply:"The Prehistoric Survival Game is in pre-production. The current work focuses on its world, visual direction and interactive storytelling.",url:"/prehistoric-survival-game/",cta:"Explore the game concept"},
+    {keys:["christmas story","book design","book interiors","character design"],reply:"Thomas illustrated Tonyola Eke’s A Christmas Story. His illustration portfolio also includes nonfiction book interiors and character design.",url:"/illustration-and-book-design/",cta:"See the illustrations"},
+    {keys:["filmsense pro","film sense pro","filmsensepro","directing system"],reply:"Thomas Ogun created and developed FilmSense Pro to plan treatments and shots. He used it on Echoes of Existence. His From Prompt to Cinema masterclass explores shot development and sequencing.",url:"/filmsensepro/",cta:"Explore FilmSense Pro"},
+    {keys:["aura","aura manager"],reply:"Aura Manager is a creative planning workspace for ideas, briefs and drafts. It is currently under maintenance.",url:"/portfolio/#aura-manager",cta:"View portfolio note"},
+    {keys:["selected work","project priorities","featured projects","current projects"],reply:"Start with Echoes of Existence and FilmSense Pro, then explore Traditional Pencil Art, Album Campaign Direction and Editorial Identity System.",url:"/portfolio/",cta:"Browse selected work"},
+    {keys:["echoes","echoes of existence"],reply:"Thomas Ogun created the story and characters and wrote and directs this independent African mythological fantasy. The film explores compassion, sacrifice and identity. Scenes 1 and 2 are complete.",url:"/echoes-of-existence/",cta:"View the film"},
+    {keys:["niger delta universe","original intellectual property"],reply:"The Niger Delta Universe is Thomas Ogun’s original story world. Echoes of Existence is a film within it.",url:"/niger-delta-universe/",cta:"Explore the universe"},
+    {keys:["masterclass","education","from prompt to cinema","workbook"],reply:"Thomas developed From Prompt to Cinema from his directing practice. Its workbook teaches visual continuity, camera choices and editing with off-screen sound. The exercises are for private study.",url:"/education/",cta:"Explore education"},
     {
       keys: ["hello", "hi", "hey", "good morning", "good afternoon", "good evening"],
       reply: "Hello. I am the automated studio concierge. I can help you explore Thomas Ogun's work, understand services and licensing, or find the right enquiry route.",
-      url: "portfolio.html",
+      url: "/portfolio/",
       cta: "Explore Selected Work"
     },
     {
       keys: ["exhibition", "identity", "spirituality", "installation", "augmented reality", "ar work"],
       reply: "Identity & Spirituality is the best starting point. It brings together the physical artworks, AR experiences, catalogue, installation records and the ideas behind the exhibition.",
-      url: "exhibition.html",
+      url: "/exhibition/",
       cta: "Open Exhibition"
     },
     {
       keys: ["filmmaking experience","on-set","on set","from concept to camera","production experience","visual storytelling","post-production","traditional filmmaking"],
       reply: "Thomas Ogun develops treatments and visual identities, directs performances, coordinates production and refines the final edit. His work in cinematography and music video production informs his approach to AI-powered cinema.",
-      url: "creative-direction.html#concept-to-camera", cta: "See the on-set photographs"
+      url: "/creative-direction/#concept-to-camera", cta: "See the on-set photographs"
     },
     {
       keys: ["video", "film", "cinema", "cinematography", "music"],
       reply: "The Album Campaign Direction case study follows a music release through creative leadership, cinematography, editing and cross-country production.",
-      url: "album-campaign-direction.html",
+      url: "/album-campaign-direction/",
       cta: "View Film Case Study"
     },
     {
       keys: ["critic", "curator", "press", "review", "interview", "cv"],
       reply: "The Press and Curatorial Information page presents the artist overview, selected projects, verified credits, CV, catalogue and direct review contacts in one concise route.",
-      url: "press.html",
+      url: "/press/",
       cta: "Open Press Page"
     },
     {
       keys: ["archive", "documentation", "publication", "research"],
       reply: "Professional Practice collects exhibition documentation, process notes, publications and technical research.",
-      url: "professional-practice.html",
+      url: "/professional-practice/",
       cta: "Open Practice"
     },
     {
       keys: ["consultation", "calendly", "schedule", "session", "strategy call"],
       reply: "The Creative Strategy Consultation is a confirmed 60-minute session. Submit the short brief, complete the secure Stripe payment, and Stripe will take you to Calendly to choose your time.",
-      url: "service-inquiry.html#focused-session",
+      url: "/service-inquiry/#focused-session",
       cta: "View 60-Minute Consultation"
     },
     {
       keys: ["license", "licence", "licensing", "permission", "buy art", "purchase artwork", "download", "commercial use", "personal use"],
       reply: "The Artwork Shop keeps every artwork, price and purchase option together. Personal collector files and commercial licences have separate secure checkout buttons, and both AR experiences can be downloaded from the same page.",
-      url: "artwork-licensing.html",
+      url: "/artwork-licensing/",
       cta: "Open Artwork Shop"
     },
     {
       keys: ["pencil", "graphite", "traditional art", "sketch", "drawing"],
       reply: "The Traditional Pencil Art gallery presents graphite studies rooted in observation, spirituality and identity. It is a useful view of the handmade foundation behind the wider digital practice.",
-      url: "traditional-pencil-art.html",
+      url: "/traditional-pencil-art/",
       cta: "Open Pencil Art Gallery"
     },
     {
       keys: ["editorial", "illustration", "album art", "cover design", "brand design"],
       reply: "The editorial gallery brings together illustration, campaign systems, album artwork and brand-focused design. It shows how one visual idea is adapted across formats without losing its character.",
-      url: "editorial-design-gallery.html",
+      url: "/editorial-design-gallery/",
       cta: "Open Editorial Gallery"
     },
     {
       keys: ["turnaround", "deadline", "rush", "weekend", "deposit", "process", "how it works"],
       reply: "Standard projects usually take 5 to 10 business days. The studio reviews briefs within 24 to 48 hours, and approved work is secured with a signed agreement and 50% deposit. Rush or weekend delivery carries a 25% premium.",
-      url: "service-inquiry.html#project-brief",
+      url: "/service-inquiry/#project-brief",
       cta: "Review the Project Process"
     },
     {
       keys: ["price", "pricing", "budget", "quote", "cost", "service", "project", "commission", "hire", "collaborate", "book"],
       reply: "The Services & Inquiry page shows indicative USD ranges for film, creative direction, illustration, content systems, AR prototypes and the 60-minute strategy consultation. A short brief helps the studio recommend the right scope.",
-      url: "service-inquiry.html",
+      url: "/service-inquiry/",
       cta: "Start Project Inquiry"
     },
     {
       keys: ["contact", "email", "phone", "whatsapp", "location"],
       reply: "You can reach the studio through the contact page. Project briefs are best submitted through Services & Inquiry so the team receives your goals, budget and timing together.",
-      url: "contact.html",
+      url: "/contact/",
       cta: "Contact the Studio"
     },
     {
       keys: ["thank", "thanks", "helpful", "great"],
       reply: "You are welcome. Ask another question whenever you are ready, or use the portfolio to continue exploring the work.",
-      url: "portfolio.html",
+      url: "/portfolio/",
       cta: "Continue to Portfolio"
     }
   ];
@@ -416,7 +416,7 @@ document.addEventListener("DOMContentLoaded", () => {
     navActions.innerHTML = `
       <button class="icon-button" type="button" aria-label="Search site" data-search-toggle>${iconSearch}</button>
       <button class="icon-button theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="false" data-theme-toggle>${iconTheme}</button>
-      <a class="header-cta" href="service-inquiry.html"><span>Work With Me</span></a>
+      <a class="header-cta" href="/service-inquiry/"><span>Work With Me</span></a>
     `;
     nav.appendChild(navActions);
     applyTheme(document.documentElement.getAttribute("data-theme") || getStoredTheme());
@@ -540,8 +540,8 @@ document.addEventListener("DOMContentLoaded", () => {
       document.body.classList.toggle("tool-open", Boolean(document.querySelector(".search-panel.open, .concierge-panel.open")));
     };
 
-    const featuredRoutes=["echoes-of-existence.html","filmsensepro.html","traditional-pencil-art.html","album-campaign-direction.html","editorial-design-gallery.html"];
-    const priority=url=>featuredRoutes.includes(url)?featuredRoutes.indexOf(url):url==="portfolio.html#aura-manager"?7:6;
+    const featuredRoutes=["/echoes-of-existence/","/filmsensepro/","/traditional-pencil-art/","/album-campaign-direction/","/editorial-design-gallery/"];
+    const priority=url=>featuredRoutes.includes(url)?featuredRoutes.indexOf(url):url==="/portfolio/#aura-manager"?7:6;
     const orderedSearch=[...siteSearchItems].sort((a,b)=>priority(a.url)-priority(b.url));
     const renderSearchResults = query => {
       const cleanQuery = query.trim().toLowerCase().replace(/filmsensepro/g,"filmsense pro");
@@ -598,7 +598,7 @@ document.addEventListener("DOMContentLoaded", () => {
         addAssistantMessage(
           "I don’t have that detail in the portfolio. You can browse the work by project or contact the studio.",
           "bot",
-          { url: "portfolio.html", cta: "Open Portfolio" }
+          { url: "/portfolio/", cta: "Open Portfolio" }
         );
       }
     };
@@ -694,7 +694,7 @@ document.addEventListener("DOMContentLoaded", () => {
             email: emailInput.value.trim(),
             message: "Please add this visitor to the list for future exhibitions, previews and catalogue releases.",
             _subject: "Future Exhibition Updates Registration",
-            _url: "https://thomasogunvisuals.com/exhibition.html",
+            _url: "https://thomasogunvisuals.com/exhibition/",
             _captcha: "false",
             _honey: exhibitionRegisterForm.querySelector('[name="_honey"]')?.value || ""
           })
@@ -772,7 +772,7 @@ document.addEventListener("DOMContentLoaded", () => {
             _subject: `General Enquiry | ${formData.get("project")} | ${formData.get("name")}`,
             _template: "table",
             _captcha: "false",
-            _url: "https://thomasogunvisuals.com/contact.html",
+            _url: "https://thomasogunvisuals.com/contact/",
             _autoresponse: "Thank you for contacting Thomas Ogun Visuals. Your message has been received. We review enquiries Monday to Friday and will reply within 24 to 48 hours. For a detailed commission, you can also complete the Project Inquiry and Creative Brief on our website."
           })
         });
