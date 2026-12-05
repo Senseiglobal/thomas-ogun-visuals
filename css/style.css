@@ -7536,5 +7536,8 @@ html[data-theme="dark"] .site-loader__mark {
 .reading-language.shell { display: block; padding-block: 4px; scroll-margin-top: 6rem; }
 .reading-language summary { scroll-margin-top: 6rem; }
 .reading-language > summary { width: fit-content; margin-inline-start: auto; min-height: 44px; align-content: center; cursor: pointer; }
-.reading-language > div { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 4px 20px; }
-.reading-language a { display: inline-flex; align-items: center; min-height: 44px; max-width: 100%; }
+.reading-language > div { display: grid; gap: 4px; width: min(12rem, 100%); margin-inline-start: auto; padding-block: 4px 8px; }
+.reading-language a.text-link { display: flex; align-items: center; min-height: 32px; padding-inline: 10px; border-radius: 8px; background: var(--bg-soft); color: var(--ink); }
+@media (pointer: coarse) { .reading-language a.text-link { min-height: 44px; } }
+.reading-language a.text-link:is(:hover,:focus-visible) { color: var(--accent); }
+.reading-language small { padding-inline: 10px; color: var(--muted); }
