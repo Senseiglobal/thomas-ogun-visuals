@@ -220,7 +220,7 @@ document.addEventListener("DOMContentLoaded", () => {
     {title:"Album Campaign Direction",url:"album-campaign-direction.html",text:"Vorstar’s OMO campaign, music video and visual identity."},
     {title:"Traditional Pencil Art",url:"traditional-pencil-art.html",text:"Graphite drawings and observational studies."},
     {title:"Editorial Design Gallery",url:"editorial-design-gallery.html",text:"Artist identities, illustration and album artwork."},
-    {title:"HARD LIFE",url:"creative-direction.html#hard-life",text:"Remote creative direction for K-FLO. Music video in development."},
+    {title:"HARD LIFE",url:"creative-direction.html#hard-life",text:"Remote creative direction for K. FLOW. Music video in development."},
     {title:"Creative Technology",url:"creative-technology.html",text:"FilmSense Pro, creative planning tools and game development."},
     {"title":"Aura Manager","url":"portfolio.html#aura-manager","text":"Creative workspace for ideas, briefs and drafts. Currently under maintenance."},
     {"title":"Echoes of Existence","url":"echoes-of-existence.html","text":"Original African mythological fantasy written and directed by Thomas Ogun."},
@@ -294,7 +294,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const conciergeReplies = [
     {keys:["unreleased","spoiler","screenplay download","full screenplay","private documents","recommendation letters"],reply:"Only the approved film description and public excerpt are available here. The production archive and private records are not shared.",url:"echoes-of-existence.html",cta:"View the public film page"},
     {keys:["creative journey","creative background","career","beat234","music production","artistic foundations"],reply:"Thomas founded Beat234.com in 2015 to connect producers with artists. Drawing and illustration underpin his visual work; music, film editing and augmented reality bring timing and movement into it.",url:"about.html",cta:"Read the artist’s story"},
-    {keys:["hard life","k-flo","remote direction"],reply:"HARD LIFE is a music video in development for K-FLO. Thomas is shaping the treatment and visual direction remotely between Nigeria and the United Kingdom.",url:"creative-direction.html#hard-life",cta:"View HARD LIFE"},
+    {keys:["hard life","K. FLOW","remote direction"],reply:"HARD LIFE is a music video in development for K. FLOW. Thomas is shaping the treatment and visual direction remotely between Nigeria and the United Kingdom.",url:"creative-direction.html#hard-life",cta:"View HARD LIFE"},
     {keys:["game development","prehistoric","survival game"],reply:"The Prehistoric Survival Game is in pre-production. The current work focuses on its world, visual direction and interactive storytelling.",url:"prehistoric-survival-game.html",cta:"Explore the game concept"},
     {keys:["christmas story","book design","book interiors","character design"],reply:"Thomas illustrated Tonyola Eke’s A Christmas Story. His illustration portfolio also includes nonfiction book interiors and character design.",url:"illustration-and-book-design.html",cta:"See the illustrations"},
     {keys:["filmsense pro","film sense pro","filmsensepro","directing system"],reply:"Thomas Ogun created and developed FilmSense Pro to plan treatments and shots. He used it on Echoes of Existence. His From Prompt to Cinema masterclass explores shot development and sequencing.",url:"filmsensepro.html",cta:"Explore FilmSense Pro"},
