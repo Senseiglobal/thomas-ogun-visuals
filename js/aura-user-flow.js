@@ -1,5 +1,5 @@
 /*
-  FilmSensePro user-flow component.
+  Aura Manager user-flow component.
   Replace image paths below when new UI mockups are exported.
 */
 const auraUserFlowSteps = [
@@ -7,7 +7,7 @@ const auraUserFlowSteps = [
     number: "01",
     title: "Landing Page",
     image: "assets/images/aura/user-flow/landing-page.webp",
-    description: "Introduces FilmSensePro and encourages users to begin creating.",
+    description: "Introduces Aura Manager and encourages users to begin creating.",
     goal: "Explore the platform and start a conversation with Aura."
   },
   {
@@ -15,14 +15,14 @@ const auraUserFlowSteps = [
     title: "Authentication",
     image: "assets/images/aura/user-flow/authentication.webp",
     description: "Secure sign-in using Google or Magic Link authentication.",
-    goal: "Access FilmSensePro quickly without using passwords."
+    goal: "Access Aura Manager quickly without using passwords."
   },
   {
     number: "03",
     title: "Loading State",
     image: "assets/images/aura/user-flow/loading-state.webp",
     description: "A brief transition state while the application prepares the workspace.",
-    goal: "Wait while FilmSensePro initializes."
+    goal: "Wait while Aura Manager initialises."
   },
   {
     number: "04",
@@ -61,7 +61,7 @@ function UserFlowCard(step) {
   return `
     <article class="user-flow-card">
       <div class="user-flow-media">
-        <img src="${escapeHTML(step.image)}" alt="${escapeHTML(step.title)} screen from FilmSensePro" width="540" height="960" loading="lazy" decoding="async">
+        <img src="${escapeHTML(step.image)}" alt="${escapeHTML(step.title)} screen from Aura Manager" width="540" height="960" loading="lazy" decoding="async">
       </div>
       <div class="user-flow-meta">
         <span class="user-flow-step">${escapeHTML(step.number)}</span>
@@ -85,4 +85,3 @@ document.addEventListener("DOMContentLoaded", () => {
     UserFlowSection(userFlowContainer);
   }
 });
-

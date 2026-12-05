@@ -1,0 +1,24 @@
+/* Interactive colour roles only. Keep the underlying artwork intact. */
+html[data-theme] body.tov-site{
+  --gold:var(--champagne-gold);--gold-dark:var(--accent);
+  accent-color:var(--accent);
+}
+@layer studio-colours{
+ .tov-site .creative-direction-method{background-color:var(--bg)!important;color:var(--ink)!important}
+ .tov-site :is(.btn-primary,.header-cta,.filter-btn.active,.haptic-preference[aria-pressed=true]){
+   background:var(--champagne-gold)!important;color:#141414!important;border-color:var(--accent)!important;
+ }
+ .tov-site :is(.btn-primary,.header-cta,.filter-btn.active,.haptic-preference[aria-pressed=true]):is(:hover,:focus-visible){
+   background:var(--champagne-hover)!important;color:#141414!important;
+ }
+ .tov-site :is(.btn-primary,.header-cta,.filter-btn.active):active{
+   background:var(--champagne-soft)!important;color:#141414!important;
+ }
+ .tov-site :is(.filter-btn:not(.active),.btn-secondary,.icon-button,.tool-close):is(:hover,:focus-visible,:active){
+   background:var(--champagne-soft)!important;color:var(--champagne-ink)!important;border-color:var(--champagne-ink)!important;
+ }
+ .tov-site :is(.nav-menu a,.nav-dropdown summary):is([aria-current=page],.is-section-current,:hover,:focus-visible){color:var(--accent)!important}
+ .tov-site .nav-menu a::after{background-color:var(--accent)!important}
+ .tov-site :is(.work-label,.creative-direction-card-kicker,.work-description a,.text-stack p a,.record-row p a,.hard-life-copy a,.studio-feature figcaption a){color:var(--accent)!important}
+ .tov-site :focus-visible{outline-color:var(--focus-ink)!important}
+}

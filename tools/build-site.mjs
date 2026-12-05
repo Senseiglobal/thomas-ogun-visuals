@@ -17,7 +17,8 @@ fs.rmSync(outputDir, { recursive: true, force: true });
 fs.mkdirSync(outputDir, { recursive: true });
 
 for (const entry of fs.readdirSync(projectRoot, { withFileTypes: true })) {
-  if ([".git", "dist", "node_modules", "artifacts"].includes(entry.name)) continue;
+  const publicEntries = ["assets", "css", "js", "documents", "CNAME", "favicon.png", "robots.txt", "sitemap.xml"];
+  if (!publicEntries.includes(entry.name) && !entry.name.endsWith(".html")) continue;
   fs.cpSync(
     path.join(projectRoot, entry.name),
     path.join(outputDir, entry.name),
