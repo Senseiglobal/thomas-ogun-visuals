@@ -15,7 +15,7 @@
       number: "01",
       title: "The Ancestral Being",
       slug: "the-ancestral-being",
-      image: "assets/thumbnails/artwork/the-ancestral-being.webp",
+      image: "/assets/thumbnails/artwork/the-ancestral-being.webp",
       chapter: "Chapter I: Origins",
       classification: "Mixed Reality Installation",
       theme: "Ancestral Memory and Cultural Continuity",
@@ -55,7 +55,7 @@
       number: "02",
       title: "The Gods Eyes",
       slug: "the-gods-eyes",
-      image: "assets/thumbnails/artwork/the-gods-eyes.webp",
+      image: "/assets/thumbnails/artwork/the-gods-eyes.webp",
       chapter: "Chapter I: Origins",
       classification: "Mixed Reality Installation",
       theme: "Observation, Wisdom and Collective Awareness",
@@ -78,7 +78,7 @@
         soundDesign: "Layered ambient voices and spiritual textures.",
         stack: ["Unity", "Vuforia", "Suno", "Visual Studio Code", "OpenAI Codex"],
         processVideo: {
-          src: "assets/videos/exhibition/the-gods-eyes-ar-demo.mp4",
+          src: "/assets/videos/exhibition/the-gods-eyes-ar-demo.mp4",
           label: "The Gods Eyes AR Demo",
           note: "AR interaction demonstration from the Identity and Spirituality exhibition."
         },
@@ -95,7 +95,7 @@
       number: "03",
       title: "Survival",
       slug: "survival",
-      image: "assets/thumbnails/artwork/survival.webp",
+      image: "/assets/thumbnails/artwork/survival.webp",
       chapter: "Chapter II: Human Experience",
       classification: "Physical Artwork",
       theme: "Resilience, Endurance and the Human Spirit",
@@ -115,7 +115,7 @@
       number: "04",
       title: "The Void of Souls",
       slug: "the-void-of-souls",
-      image: "assets/thumbnails/artwork/the-void-of-souls.webp",
+      image: "/assets/thumbnails/artwork/the-void-of-souls.webp",
       chapter: "Chapter II: Human Experience",
       classification: "Physical Artwork",
       theme: "Collective Consciousness, Spiritual Energy and the Infinite",
@@ -140,7 +140,7 @@
       number: "05",
       title: "The Heart of War",
       slug: "the-heart-of-war",
-      image: "assets/thumbnails/artwork/the-heart-of-war.webp",
+      image: "/assets/thumbnails/artwork/the-heart-of-war.webp",
       chapter: "Chapter II: Human Experience",
       classification: "Physical Artwork",
       theme: "Conflict, Transformation and Inner Balance",
@@ -165,7 +165,7 @@
       number: "06",
       title: "Solitude",
       slug: "solitude",
-      image: "assets/thumbnails/artwork/solitude.webp",
+      image: "/assets/thumbnails/artwork/solitude.webp",
       chapter: "Chapter III: Reflection",
       classification: "Physical Artwork",
       theme: "Stillness, Reflection and Self-Discovery",
@@ -185,7 +185,7 @@
       number: "07",
       title: "Human Spirits",
       slug: "human-spirits",
-      image: "assets/thumbnails/artwork/human-spirits.webp",
+      image: "/assets/thumbnails/artwork/human-spirits.webp",
       chapter: "Chapter III: Reflection",
       classification: "Physical Artwork",
       theme: "Emotion, Collective Humanity and Spiritual Connection",
@@ -210,7 +210,7 @@
       number: "08",
       title: "Guardian of Dreams",
       slug: "guardian-of-dreams",
-      image: "assets/thumbnails/artwork/guardian-of-dreams.webp",
+      image: "/assets/thumbnails/artwork/guardian-of-dreams.webp",
       chapter: "Chapter IV: Becoming",
       classification: "Physical Artwork",
       theme: "Spiritual Protection, Intuition and Ancestral Wisdom",
@@ -230,7 +230,7 @@
       number: "09",
       title: "Girl Child",
       slug: "girl-child",
-      image: "assets/thumbnails/artwork/girl-child.webp",
+      image: "/assets/thumbnails/artwork/girl-child.webp",
       chapter: "Chapter IV: Becoming",
       classification: "Physical Artwork",
       theme: "Patriarchy, Resilience and Becoming",
@@ -250,7 +250,7 @@
       number: "10",
       title: "Cultural Identity",
       slug: "cultural-identity",
-      image: "assets/thumbnails/artwork/cultural-identity.webp",
+      image: "/assets/thumbnails/artwork/cultural-identity.webp",
       chapter: "Chapter V: Legacy",
       classification: "Physical Artwork",
       theme: "Heritage, Belonging and Cultural Continuity",
@@ -298,8 +298,8 @@
           <p class="catalogue-subtitle">Ancestry, memory and consciousness through art and technology</p>
           <p class="catalogue-artist">Thomas Ogun<br><span>Visual Artist | Creative Technologist</span></p>
           <div class="button-row">
-            <a class="btn btn-primary" href="documents/identity-and-spirituality-catalogue.pdf" download>Download Catalogue PDF</a>
-            <a class="btn btn-secondary" href="exhibition.html">Exhibition Microsite</a>
+            <a class="btn btn-primary" href="/documents/identity-and-spirituality-catalogue.pdf" download>Download Catalogue PDF</a>
+            <a class="btn btn-secondary" href="/exhibition/">Exhibition Microsite</a>
           </div>
         </div>
         <div class="catalogue-cover-art reveal delay-1">
@@ -449,7 +449,7 @@
         </div></details>
         ${artwork.ar ? "" : `
           <div class="button-row">
-            <a class="btn btn-primary" href="artwork-licensing.html?artwork=${html(artwork.slug)}#shop-artworks">Buy or License in Artwork Shop</a>
+            <a class="btn btn-primary" href="/artwork-licensing/?artwork=${html(artwork.slug)}#shop-artworks">Buy or License in Artwork Shop</a>
           </div>
         `}
       </div>
@@ -477,7 +477,7 @@
                   <div><dt>Stack</dt><dd>${artwork.ar.stack.map(html).join(", ")}</dd></div>
                 </dl>
                 <div class="ar-doc-placeholders">
-                  <a class="text-link" href="${html(artwork.slug)}.html">See the installation and AR film</a>
+                  <a class="text-link" href="/${html(artwork.slug)}/">See the installation and AR film</a>
                   ${artwork.ar.apk ? `
                     <div class="ar-build-card">
                       <span>Android Build</span>
@@ -523,7 +523,7 @@
             <p>From artwork development to mixed reality setup.</p>
           </div>
           <figure class="ar-process-video">
-            <video src="assets/videos/exhibition/the-gods-eyes-ar-demo.mp4" controls preload="metadata"></video>
+            <video src="/assets/videos/exhibition/the-gods-eyes-ar-demo.mp4" controls preload="metadata"></video>
             <figcaption>The Gods Eyes AR Demo<span>AR interaction demonstration from the Identity and Spirituality exhibition.</span></figcaption>
           </figure>
         </article>
