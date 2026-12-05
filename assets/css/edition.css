@@ -1,6 +1,20 @@
 @import url("./component-shapes.css");
 @import url("./layout-rhythm.css");
 @import url("./accent-controls.css");
+@layer action-sizing {
+ .tov-site :is(.btn,.edition-action,.header-cta,.filter-btn,.prompt-chip,.newsletter button,button[type=submit]){
+   width:fit-content!important;min-width:0!important;max-width:100%!important;min-height:48px!important;padding-inline:clamp(20px,2vw,28px)!important;flex:0 1 auto!important;justify-self:start;white-space:normal!important;box-sizing:border-box
+ }
+ .tov-site :is(.button-row,.front-actions,.hero-actions,.cta-row,.artwork-shop-actions,.ar-download-actions,.brief-actions,.filter-bar){
+   display:flex!important;flex-flow:row wrap!important;align-items:center!important;gap:12px 16px!important
+ }
+}
+html[data-theme] body.tov-site main .page-hero.full-hero{box-sizing:border-box;width:100%!important;max-width:none!important;margin-inline:0!important;padding-inline:max(var(--page-edge),calc((100% - 76rem)/2))!important}
+html[data-theme] body[data-page=portfolio] .page-hero.full-hero{background-image:linear-gradient(0deg,#141414de,transparent 74%),url("../images/optimized/breathe-fast-banner.webp")!important;background-position:50% 38%!important}
+html[data-theme] body.tov-site .game-project-hero.full-hero{height:auto!important;min-height:0!important;padding-block:clamp(48px,7vw,96px)!important}
+.universe-banner{margin:4.25rem 0 0;position:relative;background:#141414;color:#fff}
+.universe-banner img{display:block;width:100%;height:auto;max-height:72svh;object-fit:cover;object-position:center 40%}
+.universe-banner figcaption{position:absolute;bottom:0;padding:.5rem var(--page-edge);background:#141414cc;font-size:.85rem}
 /* Studio edition. Legacy component tokens point to the same two paper/ink palettes. */
 :root,html[data-theme] {
   --champagne-gold:#D4B578;--champagne-hover:#EBD3A0;--champagne-ink:#806025;--champagne-soft:#F1E4CA;
@@ -28,8 +42,8 @@ html[data-theme] .tov-site .frontispiece {display:grid;grid-template-columns:.94
 html[data-theme] body .front-text #artist-name{font:400 clamp(2.75rem,5.6vw,6rem)/1 var(--serif)!important;letter-spacing:-.055em;color:#f3efe7;margin:0 0 .85rem}
 .tov-site .front-text p{max-width:39ch;color:#c5c1b9;margin:.7rem 0;line-height:1.5}
 .tov-site .front-text .front-roles{color:#f3efe7;font-weight:500;font-size:clamp(.9rem,1.4vw,1.1rem);max-width:none;margin:0}
-.frontispiece figure{position:relative;margin:0;min-height:32rem;background:#333}
-.frontispiece figure img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 15%;filter:grayscale(1)}
+.frontispiece figure{position:relative;margin:0;align-self:center;background:#141414}
+.frontispiece figure img{display:block;width:100%;height:auto;filter:grayscale(1)}
 .frontispiece figcaption{position:absolute;bottom:0;right:0;padding:.5rem .8rem;background:#141414;color:#f3efe7;font-size:.7rem}
 .edition-link{display:inline-flex;gap:1.2rem;border-bottom:2px solid var(--champagne-gold);color:#f3efe7;padding:.6rem 0;margin-top:.7rem}
 .practice-strip{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));background:#161616;color:#f3efe7;border-block:1px solid #56544e}
@@ -67,7 +81,7 @@ body.tov-site .artwork-case-video video{width:auto;max-height:min(68vh,640px);ma
 .artwork-evidence-item a{display:block;cursor:zoom-in}
 .tov-site .catalogue-detail-content h3{font-size:clamp(2rem,4vw,4.5rem)}
 .film-plate{margin:0;background:#141414}.film-plate img{width:100%;height:clamp(15rem,36vw,36rem);object-fit:cover;display:block}.film-plate figcaption{padding:.7rem 4vw;color:#c5c1b9;font-size:.8rem}
-@media(max-width:900px){.practice-strip{grid-template-columns:repeat(3,minmax(0,1fr))}.frontispiece figure{min-height:27rem}}
+@media(max-width:900px){.practice-strip{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:680px){
  .tov-site .site-header .theme-toggle{display:inline-grid;place-items:center}
  .tov-site .site-header .nav{gap:.35rem}
@@ -76,7 +90,7 @@ body.tov-site .artwork-case-video video{width:auto;max-height:min(68vh,640px);ma
  .tov-site .user-flow-grid{grid-template-columns:minmax(0,1fr);grid-auto-flow:row;grid-auto-columns:auto;margin-inline:0;padding-inline:0;overflow:visible}
  html[data-theme] .tov-site .frontispiece{grid-template-columns:1fr;margin-top:4rem}
  .front-text{padding:1.75rem 1rem 1rem}
- .frontispiece figure{min-height:0;height:clamp(12rem,51vw,18rem)}.frontispiece figure img{object-position:50% 18%}
+ .frontispiece figure{order:-1}
  .practice-strip a{grid-template-rows:4rem auto}.practice-strip .in-dev{font-size:1rem;padding:.45rem}.practice-strip a>span:last-child{padding:.65rem .45rem;font-size:.78rem}.practice-strip small{display:none}
  html[data-theme] body[data-page="index"] .home-main-areas .main-area-grid,html[data-theme] body[data-page="index"] .home-featured-video .shell{grid-template-columns:minmax(0,1fr)}
  html[data-theme] .tov-site main :is(h1,h2,h3, h2 span,h3 span){white-space:normal!important}
@@ -113,6 +127,8 @@ html[data-theme] .tov-site .floating-concierge{border-radius:0;background:var(--
 .tov-site main p{max-inline-size:70ch;text-wrap:pretty}
 .tov-site main :is(h1,h2,h3){text-wrap:balance;overflow-wrap:break-word}
 .curated-project{padding:calc(4rem + var(--space-section)) 0 var(--space-section)}
+.curated-project:has(>.masterclass-poster){padding-top:4.5rem}
+.masterclass-poster{display:block;width:100%;height:auto;margin:0 auto var(--editorial-gutter)}
 .folio-heading{display:grid;gap:var(--space-2);max-width:62rem;margin-bottom:var(--space-3)}
 .tov-site .folio-heading h1{font-size:clamp(2.75rem,7vw,6.5rem);margin:0}
 .record-row,.studio-index{border-top:1px solid var(--line);padding-block:var(--space-3)}
@@ -133,6 +149,7 @@ body[data-page="about"] .text-stack p{max-width:64ch}
 @media(max-width:480px){.tov-site .practice-strip{grid-template-columns:repeat(2,minmax(0,1fr))}}
 body[data-page="about"] .split-layout:has(.about-portrait){align-items:start}
 body[data-page="about"] .about-portrait{margin-block:0}
+body[data-page="about"] .about-portrait img{display:block;width:100%;height:auto;aspect-ratio:auto}
 
 /* Editorial controls: keep ink and surface coupled, including on photographic plates. */
 html[data-theme] body.tov-site{
@@ -266,7 +283,7 @@ html[data-theme] .tov-site .haptic-preference[aria-pressed=true]{background:var(
 }
 .tov-site main :is(video,iframe,img){max-inline-size:100%}
 @media(max-width:680px){
- .frontispiece figure img{mask-image:linear-gradient(to bottom,transparent,#000 20%)}
+ .frontispiece figure img{mask-image:linear-gradient(to bottom,#000 80%,transparent)}
  .tov-site main :is(form,fieldset,input,textarea,select){min-width:0;max-width:100%}
  .tov-site :is(input,textarea,select){font-size:1rem}
  body.tov-site .floating-concierge{position:static!important;display:flex;margin:.75rem auto max(.75rem,env(safe-area-inset-bottom));width:auto!important;height:auto;border-radius:12px;padding:.75rem 1rem!important}
