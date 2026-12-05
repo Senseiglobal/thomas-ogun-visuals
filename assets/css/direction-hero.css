@@ -1,0 +1,39 @@
+/* Keep the page shell and type system; the eyebrow has its own grid row so
+   the photograph starts on the same horizontal line as the title. */
+body[data-page=creative-direction] .creative-direction-hero.shell {
+  display:grid;
+  grid-template-columns:minmax(0,45fr) minmax(0,55fr);
+  grid-template-areas:"label ." "copy photo";
+  align-items:start;
+  gap:var(--s3) var(--editorial-gutter);
+  min-height:0;
+  padding-block:clamp(96px,8vw,128px) clamp(32px,4vw,64px)!important;
+}
+.creative-direction-hero.shell>.eyebrow {grid-area:label;margin:0}
+.creative-direction-hero.shell .creative-direction-hero-copy {
+  grid-area:copy;display:grid;gap:clamp(16px,2vw,32px);min-width:0;
+}
+body[data-page=creative-direction] .creative-direction-hero.shell .creative-direction-hero-copy>* {
+  margin:0;max-width:none!important;width:100%;
+}
+.creative-direction-hero-copy h1{text-wrap:balance}
+.creative-direction-hero-copy p,.creative-direction-hero-data small{text-wrap:pretty}
+body[data-page=creative-direction] .creative-direction-hero.shell .creative-direction-hero-media {
+  grid-area:photo;align-self:stretch;width:100%;max-width:none;
+  aspect-ratio:3/2;border:0;padding:0;border-radius:var(--radius-card);
+}
+.creative-direction-hero.shell .creative-direction-hero-media img {
+  position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+}
+body[data-page=creative-direction] .creative-direction-hero.shell figcaption {
+  inset:auto 0 0;padding:clamp(36px,5vw,72px) var(--content-inset) var(--s4);
+  background:linear-gradient(transparent,rgba(0,0,0,.78));color:#fff;
+}
+@media(max-width:850px){
+  body[data-page=creative-direction] .creative-direction-hero.shell {
+    grid-template-columns:minmax(0,1fr);grid-template-areas:"label" "copy" "photo";
+  }
+  body[data-page=creative-direction] .creative-direction-hero.shell .creative-direction-hero-media {
+    margin-top:var(--s3);aspect-ratio:3/2;
+  }
+}

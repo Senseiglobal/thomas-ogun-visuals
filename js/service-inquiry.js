@@ -184,7 +184,7 @@ document.addEventListener("DOMContentLoaded", () => {
       });
       const result = await response.json().catch(() => ({}));
 
-      if (!response.ok || result.success === false) {
+      if (!response.ok || String(result.success) !== "true") {
         throw new Error(result.message || "The brief could not be sent.");
       }
 
@@ -198,6 +198,7 @@ document.addEventListener("DOMContentLoaded", () => {
         }
       }
 
+      document.dispatchEvent(new Event("studio:submitted"));
       const isConsultation = values.project_package === "Creative Strategy Consultation";
       if (consultationCheckout) consultationCheckout.hidden = !isConsultation;
       if (portfolioLink) portfolioLink.hidden = isConsultation;

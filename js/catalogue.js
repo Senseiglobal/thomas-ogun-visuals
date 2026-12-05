@@ -3,7 +3,7 @@
    Update the catalogueArtworks array to refine entries, image paths and media.
    ========================================================================== */
 
-document.addEventListener("DOMContentLoaded", () => {
+(() => {
   const app = document.querySelector("[data-catalogue-app]");
   if (!app) return;
 
@@ -438,16 +438,15 @@ document.addEventListener("DOMContentLoaded", () => {
         <p class="eyebrow">Artwork ${html(artwork.number)} / ${artwork.ar ? "Mixed Reality Installation" : "Physical Artwork"}</p>
         <h3>${html(artwork.title)}</h3>
         <p class="catalogue-entry-theme">${html(artwork.theme)}</p>
-        <div class="catalogue-fields">
+        <p>${html(artwork.visualDescription)}</p><details><summary>Read the gallery notes</summary><div class="catalogue-fields">
           <section class="wide"><h4>Concept</h4><p>${html(artwork.concept)}</p></section>
-          <section><h4>Visual Description</h4><p>${html(artwork.visualDescription)}</p></section>
           <section><h4>Symbolism</h4><p>${html(artwork.symbolism)}</p></section>
           <section><h4>Visitor Experience</h4><p>${html(artwork.visitorExperience)}</p></section>
           ${artwork.ar ? `<section><h4>Creative Technology</h4><p>${html(artwork.ar.summary)}</p></section>` : ""}
           <section><h4>Artistic Context</h4><p>${html(artwork.artisticContext)}</p></section>
           ${artwork.catalogueNote ? `<section class="wide"><h4>Catalogue Note</h4><p>${html(artwork.catalogueNote)}</p></section>` : ""}
           <section class="wide key-question"><h4>Key Question</h4><p>${html(artwork.keyQuestion)}</p></section>
-        </div>
+        </div></details>
         ${artwork.ar ? "" : `
           <div class="button-row">
             <a class="btn btn-primary" href="artwork-licensing.html?artwork=${html(artwork.slug)}#shop-artworks">Buy or License in Artwork Shop</a>
@@ -478,7 +477,7 @@ document.addEventListener("DOMContentLoaded", () => {
                   <div><dt>Stack</dt><dd>${artwork.ar.stack.map(html).join(", ")}</dd></div>
                 </dl>
                 <div class="ar-doc-placeholders">
-                  <div>AR media to be added</div>
+                  <a class="text-link" href="${html(artwork.slug)}.html">See the installation and AR film</a>
                   ${artwork.ar.apk ? `
                     <div class="ar-build-card">
                       <span>Android Build</span>
@@ -489,7 +488,7 @@ document.addEventListener("DOMContentLoaded", () => {
                         ? `<a class="btn btn-primary" href="${html(artwork.ar.apk.href)}" target="_blank" rel="noopener">Open Android Build</a>`
                         : `<button class="btn btn-secondary" type="button" disabled>Release link pending</button>`}
                     </div>
-                  ` : `<div>QR code to be added</div>`}
+                  ` : ""}
                 </div>
               </div>
             </article>
@@ -617,4 +616,4 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   window.addEventListener("hashchange", scrollToHashTarget);
-});
+})();
