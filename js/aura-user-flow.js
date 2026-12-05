@@ -22,7 +22,7 @@ const auraUserFlowSteps = [
     title: "Loading State",
     image: "assets/images/aura/user-flow/loading-state.webp",
     description: "A brief transition state while the application prepares the workspace.",
-    goal: "Wait while Aura Manager initializes."
+    goal: "Wait while Aura Manager initialises."
   },
   {
     number: "04",

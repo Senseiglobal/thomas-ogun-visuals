@@ -1,0 +1,66 @@
+/* Shape roles are independent of colour theme and interaction state.
+   The isolated layer owns radii over older page-specific declarations. */
+:root {
+  --radius-small: 8px;
+  --radius-button: 12px;
+  --radius-field: 12px;
+  --radius-card: 16px;
+  --radius-panel: 20px;
+  --radius-circle: 50%;
+}
+@layer shapes {
+  .tov-site :where(
+    .skill-badge,.category-strip span,.process-mediums span,.artwork-medium-list li,
+    .technology-list li,.service-trust-row span,.user-flow-step,.checkout-step-label span,
+    .nav-menu a,.nav-menu summary,.assistant-mark,.assistant-message,.search-results p
+  ){border-radius:var(--radius-small)!important}
+  .tov-site :where(
+    button,.btn,.header-cta,.filter-btn,.package-options span,.catalogue-toc a,
+    .search-results a,.quick-prompts button,.film-poster span,.edition-contents summary
+  ){border-radius:var(--radius-button)!important}
+  .tov-site :where(input:not([type=radio],[type=checkbox],[type=range],[type=hidden],[type=submit]),select,textarea){
+    border-radius:var(--radius-field)!important
+  }
+  .tov-site :where(
+    article[class*="card"],figure[class*="card"],.work-card,.project-card,.home-illustration-stack-card,
+    .info-block,.brief-form-card,.brief-step,.brief-confirmation,.service-agency-note,.rush-notice,
+    .contact-details,.contact-form,.newsletter,.practice-panel,.press-resource,.scene-release,
+    .echoes-preview-panel,.artwork-protection-note,.reflection-questions,.catalogue-detail,
+    .catalogue-artwork-card,.ar-doc-card,.ar-build-card,.catalogue-cover-art,.process-feature,
+    .exhibition-shop-callout,.artwork-checkout-picker,.artwork-use-guide article,.ar-download-steps article,
+    .practice-timeline-card,.catalogue-chapter,.artwork-list-table-wrap,.artwork-evidence-item,
+    .exhibition-gallery-item,.pencil-evidence-item,.exhibition-physical-item,.illustration-gallery-item
+  ){border-radius:var(--radius-card)!important}
+  .tov-site :where(
+    .shell figure:not(.frontispiece figure),.work-media,.image-placeholder,.media-placeholder,
+    .catalogue-card-image,.catalogue-detail-image,.catalogue-image-placeholder,.ar-doc-image,
+    .artwork-case-hero-image,.artwork-showcase-viewport,.user-flow-media,.artwork-image,
+    .editorial-work-image,.campaign-step-media,.aura-hero-visual,.practice-strip img,
+    .film-poster,.home-video-frame,.scene-release-video,.campaign-film,.showcase-video,
+    .artwork-case-video,main video,main iframe
+  ){border-radius:var(--radius-card)!important}
+  .tov-site :where(.work-media,.home-video-frame,.scene-release-video,.film-poster,.showcase-video,
+    .catalogue-card-image,.catalogue-detail-image,.editorial-work-image,.user-flow-media){
+    overflow:clip
+  }
+  .tov-site :where(figure,.work-media,.catalogue-card-image,.catalogue-detail-image,.editorial-work-image,.user-flow-media)>img,
+  .tov-site :where(figure,.catalogue-card-image,.artwork-image)>a:has(>img),
+  .tov-site :where(figure,.catalogue-card-image,.artwork-image)>a>img{
+    display:block;border-radius:inherit!important
+  }
+  .tov-site :where(.work-card>.work-media){border-radius:var(--radius-card) var(--radius-card) 0 0!important}
+  .tov-site :where(.work-media img){border-radius:inherit!important}
+  .tov-site :where(dialog,.search-card,.concierge-card,.nav-dropdown-menu,.artwork-protection-toast){
+    border-radius:var(--radius-panel)!important
+  }
+  .tov-site :where(.icon-button,.tool-close,.nav-toggle,.ar-demo-dialog-close,.artwork-showcase-arrow,.floating-concierge){
+    border-radius:var(--radius-circle)!important
+  }
+  .concierge-dock{position:fixed;right:max(12px,env(safe-area-inset-right));bottom:max(12px,env(safe-area-inset-bottom));z-index:48;display:flex;align-items:center;background:var(--bg-soft);color:var(--ink);border:1px solid var(--line);border-radius:var(--radius-panel);box-shadow:0 2px 10px #0002;touch-action:pan-y}
+  .tov-site:has(.concierge-dock){padding-bottom:72px}
+  .tov-site.tool-open .concierge-dock,.tov-site:has(.nav-toggle[aria-expanded=true]) .concierge-dock{visibility:hidden}
+  .tov-site .concierge-dock button{position:static!important;display:inline-flex!important;align-items:center;justify-content:center;gap:8px;min-width:44px!important;height:44px!important;width:auto!important;margin:0!important;padding:0 10px!important;border:0!important;background:transparent!important;color:inherit!important;cursor:pointer;border-radius:var(--radius-button)!important}
+  .tov-site .concierge-dock button:hover{color:var(--accent)!important}
+  .tov-site .concierge-dock .floating-concierge span{display:inline!important;position:static!important;clip:auto!important;clip-path:none!important;width:auto!important;height:auto!important}
+  .tov-site .concierge-dock.compact button:last-child,.tov-site .concierge-dock.compact .floating-concierge span{display:none!important}
+}

@@ -1,0 +1,51 @@
+/* Geometry only: the rhythm layer supersedes legacy page-specific spacing. */
+:root{
+ --grid-gutter:clamp(20px,calc(16px + 1vw),32px);
+ --content-inset:clamp(16px,calc(12px + 1vw),28px);
+ --page-edge:clamp(20px,5vw,24px);
+ --paragraph-gap:clamp(16px,1.4vw,20px);
+ --heading-gap:clamp(16px,1.8vw,24px);
+}
+@layer rhythm{
+ .tov-site{--reading-size:clamp(1rem,.97rem + .2vw,1.125rem);--reading-leading:1.67;--reading-measure:70ch}
+ .tov-site :where(.section-heading,.text-stack,.record-row,.folio-heading) :is(h2,h3)+p{margin-block-start:var(--heading-gap)!important}
+ .tov-site :where(.text-stack,.record-row,.studio-index) p+p{margin-block-start:var(--paragraph-gap)}
+ .tov-site :where(.creative-direction-method-grid,.philosophy-grid,.illustration-contribution-grid)>article{background:transparent!important;box-shadow:none!important;border:0!important}
+ .tov-site :where(.section-heading:not(.centered)){border-inline-start:0!important;padding-inline-start:0!important}
+ .tov-site main :where(figcaption,.work-label,.creative-direction-card-kicker){font-size:clamp(.8125rem,.78rem + .15vw,.9375rem)!important}
+ @media(max-width:640px){.tov-site main .shell:not(.shell .shell){max-width:calc(100% - 2 * var(--page-edge))!important}}
+ .tov-site main :where(p:not([class]),.lead,.work-description,.text-stack>p:not(.eyebrow),.section-heading>p:not(.eyebrow)){
+   font-size:var(--reading-size)!important;line-height:var(--reading-leading)!important;text-wrap:pretty;
+ }
+ .tov-site :where(.record-row,.text-stack,.folio-heading,.studio-index) p:not(.eyebrow){max-inline-size:var(--reading-measure)}
+ .tov-site :where(.eyebrow,.work-label,.creative-direction-card-kicker){letter-spacing:.055em!important}
+ .tov-site :where(figcaption,main label){line-height:1.5}
+ .tov-site :where(.work-grid,.case-grid,.practice-strip,.creative-direction-method-grid,.philosophy-grid,.campaign-sa-card-grid,.campaign-proof-grid,.campaign-still-grid,.campaign-credit-grid,.campaign-next-grid,.artwork-shop-grid,.ar-download-grid,.licence-tier-grid,.licensing-restriction-grid,.aura-how-grid,.user-flow-grid,.scene-release-grid,.editorial-work-grid,.exhibition-physical-grid,.exhibition-gallery-grid,.exhibition-tech-grid,.process-grid,.media-grid,.process-journal-grid,.illustration-contribution-grid,.critic-entry-grid,.universe-pillar-grid,.game-development-grid,.foundation-media-grid,.service-offer-grid,.service-terms-grid,.artwork-case-media-grid,.artwork-evidence-grid,.pencil-evidence-grid,.field-grid,.footer-grid){
+   gap:var(--grid-gutter)!important;--card-pad:var(--content-inset)!important
+ }
+ .tov-site .practice-strip{padding:var(--grid-gutter)!important;border:0!important}
+ .tov-site .practice-strip a{border:0!important;border-radius:var(--radius-card)!important;overflow:clip}
+ .tov-site .practice-strip a>span:last-child{padding:var(--content-inset)!important}
+ .tov-site .creative-direction-method-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr))!important;border:0!important;margin-top:var(--s8)!important}
+ .tov-site :where(.creative-direction-method-card,.creative-direction-card-copy,.service-offer-card,.illustration-contribution-grid>article,.universe-pillar-grid>article,.philosophy-grid>article){
+   padding:var(--content-inset)!important;min-width:0
+ }
+ .tov-site .creative-direction-method-card{border:0!important;align-content:start;gap:var(--s2)!important}
+ .tov-site :where(article[class*="card"],.work-card) :where(h2,h3,p){max-inline-size:none!important;text-wrap:pretty}
+ .tov-site .button-row{gap:var(--s4)!important;flex-wrap:wrap}
+ .tov-site .field-group{row-gap:var(--s2)!important}
+ .tov-site :where(.practice-timeline,.service-process-list,.search-results,.assistant-thread){gap:var(--s4)!important}
+ .tov-site :where(.assistant-form,.concierge-header){gap:var(--s2)!important}
+ .tov-site :where(.contact-form,.brief-form-card,.search-card,.concierge-header,.assistant-thread,.assistant-form,.ar-demo-card-content,.foundation-text-card-body,.aura-how-card,.info-block,.practice-timeline-card){padding:var(--content-inset)!important}
+ .tov-site .skip-link:not(:focus){clip-path:inset(50%);pointer-events:none}
+ @media(max-width:479px){.tov-site :where(.practice-strip,.case-grid,.service-offer-grid,.process-grid,.scene-release-grid,.field-grid){grid-template-columns:minmax(0,1fr)!important}}
+}
+.hard-life-feature{display:grid;align-items:center;gap:var(--grid-gutter)}
+.hard-life-plate{margin:0;aspect-ratio:16/10;border-radius:var(--radius-card);display:grid;align-content:center;justify-items:center;gap:var(--s2);background:linear-gradient(120deg,#323232,#101010 60%,#252525);color:#fff}
+.hard-life-plate strong{font:500 clamp(2.4rem,6vw,5.5rem)/1 var(--serif);letter-spacing:-.035em}
+.hard-life-plate span{font:600 .8rem/1.5 var(--sans);letter-spacing:.15em}
+.hard-life-copy{display:grid;gap:var(--s4);min-width:0}
+.hard-life-copy>:is(h2,p,details){margin:0}
+.hard-life-copy summary{cursor:pointer;padding-block:var(--s2);font-weight:600}
+.hard-life-copy details p{margin-block:var(--s2)}
+@media(min-width:800px){.hard-life-feature{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}

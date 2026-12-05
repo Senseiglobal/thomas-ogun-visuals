@@ -1,0 +1,83 @@
+/* One continuous image and caption surface for linked projects. */
+.work-grid {
+  --card-pad: clamp(.85rem, 1.6vw, 1.4rem);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-auto-rows: 1fr;
+  gap: clamp(1rem, 2.4vw, 2rem);
+}
+.work-grid > .work-card {
+  display: flex;
+  flex-direction: column;
+  gap: .55rem;
+  min-width: 0;
+  margin: 0;
+  padding: 0 0 var(--card-pad);
+  border: 0;
+  overflow: hidden;
+  border-radius: 12px;
+  color: var(--ink);
+  background: var(--bg-soft);
+  text-decoration: none;
+  container-type: inline-size;
+}
+.work-card .work-media {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: 0;
+  margin: 0;
+}
+.work-media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: var(--focus,center);
+}
+.work-grid > .work-card > :not(.work-media) {margin-inline:var(--card-pad)}
+.work-grid > .work-card > :first-child:not(.work-media),.work-grid .work-media + .work-label {padding-top:var(--card-pad)}
+.work-card[href="exhibition.html"] {--focus:50% 68%}
+.work-card[href="the-ancestral-being.html"] {--focus:52% 50%}
+.work-card[href="creative-direction.html"] {--focus:50% 27%}
+.work-card[href="album-campaign-direction.html"] {--focus:55% 50%}
+.work-media.protected-artwork-preview::before { content: none; }
+/* Match the portfolio row to the official film plate, not the plate to a crop. */
+body[data-page=portfolio] .work-card .work-media{aspect-ratio:1706/922}
+.work-card:hover .official-film-plate img{scale:1}
+.work-grid .work-label {
+  margin: 0;
+  color: var(--accent);
+  font: 600 .72rem/1.5 var(--sans);
+  letter-spacing: .09em;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+.work-grid .work-title {
+  margin: 0;
+  max-width: none;
+  font-size: clamp(1.45rem, 5.8cqi, 2.2rem);
+}
+.work-grid .work-description {
+  margin: 0;
+  max-width: 52ch;
+  color: var(--muted);
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+.work-grid .work-status{margin-block:0;color:var(--muted);font-size:.875rem;line-height:1.5}
+.work-grid .work-action {
+  margin-top: auto;
+  padding-top: .55rem;
+  font-size: .9rem;
+  text-decoration: underline;
+  text-underline-offset: .22em;
+}
+a.work-card:is(:hover, :focus-visible) .work-title { text-decoration: underline; text-underline-offset: .16em; text-decoration-thickness: 1px; }
+a.work-card:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.work-grid > .work-card.is-hidden { display: none; }
+@media (max-width: 680px) {
+  .work-grid { grid-template-columns: minmax(0, 1fr); }
+}

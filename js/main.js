@@ -94,13 +94,17 @@ document.addEventListener("DOMContentLoaded", () => {
     navMenu.innerHTML = `
       <li><a href="index.html"${currentAttribute(currentFile === "index.html")}>Home</a></li>
       <li><a href="about.html"${currentAttribute(currentFile === "about.html")}>About</a></li>
-      <li><a href="portfolio.html"${workPages.has(currentFile) ? ' class="is-section-current"' : ""}${currentAttribute(currentFile === "portfolio.html")}>Portfolio</a></li>
+      <li><a href="portfolio.html"${workPages.has(currentFile) ? ' class="is-section-current"' : ""}${currentAttribute(currentFile === "portfolio.html")}>Selected Work</a></li>
       <li><a href="exhibition.html"${exhibitionPages.has(currentFile) ? ' class="is-section-current"' : ""}${currentAttribute(currentFile === "exhibition.html")}>Exhibition</a></li>
       <li class="nav-more-item">
         <details class="nav-dropdown">
           <summary${explorePages.has(currentFile) ? ' class="is-section-current"' : ""}>Explore</summary>
           <ul class="nav-dropdown-menu">
-            <li><a href="auramanager.html"${currentAttribute(currentFile === "auramanager.html")}>Aura Manager</a></li>
+            <li><a href="creative-technology.html">Creative Technology</a></li>
+            <li><a href="filmsensepro.html"${currentAttribute(currentFile === "filmsensepro.html")}>FilmSense Pro</a></li>
+            <li><a href="niger-delta-universe.html">Niger Delta Universe</a></li>
+            <li><a href="illustration-and-book-design.html">Illustration and book design</a></li>
+            <li><a href="education.html">Education</a></li>
             <li><a href="service-inquiry.html"${currentAttribute(currentFile === "service-inquiry.html")}>Services &amp; Inquiry</a></li>
             <li><a href="professional-practice.html"${currentAttribute(currentFile === "professional-practice.html")}>Professional Practice</a></li>
             <li><a href="press.html"${currentAttribute(currentFile === "press.html")}>Press &amp; Curators</a></li>
@@ -165,7 +169,28 @@ document.addEventListener("DOMContentLoaded", () => {
   configurePrimaryNavigation();
   addStudioLinksToFooters();
   ensureBrandMarks();
-  initSiteLoader();
+  // Navigation is immediate; the hero supplies the entrance motion.
+  if (typeof navigator.vibrate === "function" && matchMedia("(pointer: coarse)").matches) {
+    const toggle = document.createElement("button");
+    toggle.type = "button";
+    toggle.className = "haptic-preference";
+    toggle.textContent = "Touch feedback";
+    let enabled = false;
+    try { enabled = localStorage.getItem("studio-touch-feedback") === "on"; } catch {}
+    toggle.setAttribute("aria-pressed", String(enabled));
+    document.querySelector(".site-footer")?.append(toggle);
+    const pulse = () => { if (enabled && !matchMedia("(prefers-reduced-motion: reduce)").matches) navigator.vibrate(10); };
+    toggle.addEventListener("click", () => {
+      enabled = !enabled;
+      toggle.setAttribute("aria-pressed", String(enabled));
+      try { localStorage.setItem("studio-touch-feedback", enabled ? "on" : "off"); } catch {}
+      pulse();
+    });
+    document.addEventListener("click", e => {
+      if (e.isTrusted && e.target.closest(".nav-toggle,.nav-dropdown summary,.nav-menu a,a.work-card,[data-theme-toggle]")) pulse();
+    });
+    document.addEventListener("studio:submitted", pulse);
+  }
   configureNewsletterForms();
 
   const getStoredTheme = () => {
@@ -190,8 +215,22 @@ document.addEventListener("DOMContentLoaded", () => {
   applyTheme(getStoredTheme());
 
   const siteSearchItems = [
+    {title:"Thomas Ogun Visuals",url:"index.html",text:"Studio homepage and selected projects."},
+    {title:"Niger Delta Universe",url:"niger-delta-universe.html",text:"Original story world and setting for Echoes of Existence."},
+    {title:"Album Campaign Direction",url:"album-campaign-direction.html",text:"Vorstar’s OMO campaign, music video and visual identity."},
+    {title:"Traditional Pencil Art",url:"traditional-pencil-art.html",text:"Graphite drawings and observational studies."},
+    {title:"Editorial Design Gallery",url:"editorial-design-gallery.html",text:"Artist identities, illustration and album artwork."},
+    {title:"HARD LIFE",url:"creative-direction.html#hard-life",text:"Remote creative direction for K-FLO. Music video in development."},
+    {title:"Creative Technology",url:"creative-technology.html",text:"FilmSense Pro, creative planning tools and game development."},
+    {"title":"Aura Manager","url":"portfolio.html#aura-manager","text":"Creative workspace for ideas, briefs and drafts. Currently under maintenance."},
+    {"title":"Echoes of Existence","url":"echoes-of-existence.html","text":"Independent film in the Niger Delta Universe."},
+    {"title":"From Prompt to Cinema","url":"education.html","text":"Education and masterclasses."},
+    {"title":"Prehistoric Survival Game","url":"prehistoric-survival-game.html","text":"Interactive project in pre-production."},
+    {"title":"The Gods Eyes","url":"the-gods-eyes.html","text":"Art and augmented reality."},
+    {"title":"The Ancestral Being","url":"the-ancestral-being.html","text":"Art and augmented reality."},
+    {"title":"Illustration and Book Design","url":"illustration-and-book-design.html","text":"Publishing and character design."},
     {
-      title: "Portfolio",
+      title: "Selected Work",
       url: "portfolio.html",
       text: "Visual art, AR installations, cinematography, creative direction and portraits."
     },
@@ -211,13 +250,13 @@ document.addEventListener("DOMContentLoaded", () => {
       text: "Artwork previews, USD prices, secure collector and commercial licence checkout, plus both downloadable AR experiences."
     },
     {
-      title: "Aura Manager",
-      url: "auramanager.html",
-      text: "AI-powered creative thinking platform that turns rough ideas into documents, prompts, plans and production-ready content."
+      title: "FilmSense Pro",
+      url: "filmsensepro.html",
+      text: "Thomas Ogun’s original AI filmmaking system for cinematic direction, treatment development and shot planning."
     },
     {
       title: "Cinematography",
-      url: "album-campaign-direction.html",
+      url: "cinematography.html",
       text: "Camera-led music film and campaign work connecting Nigeria and South Africa."
     },
     {
@@ -238,7 +277,7 @@ document.addEventListener("DOMContentLoaded", () => {
     {
       title: "About",
       url: "about.html",
-      text: "Biography, mission, vision, creative philosophy, timeline and studio practice."
+      text: "Creative journey from music production and Beat234 to drawing, film and augmented reality."
     },
     {
       title: "Contact",
@@ -253,6 +292,16 @@ document.addEventListener("DOMContentLoaded", () => {
   ];
 
   const conciergeReplies = [
+    {keys:["creative journey","creative background","career","beat234","music production","artistic foundations"],reply:"Thomas founded Beat234.com in 2015 to connect producers with artists. Drawing and illustration underpin his visual work; music, film editing and augmented reality bring timing and movement into it.",url:"about.html",cta:"Read the artist’s story"},
+    {keys:["hard life","k-flo","remote direction"],reply:"HARD LIFE is a music video in development for K-FLO. Thomas is shaping the treatment and visual direction remotely between Nigeria and the United Kingdom.",url:"creative-direction.html#hard-life",cta:"View HARD LIFE"},
+    {keys:["game development","prehistoric","survival game"],reply:"The Prehistoric Survival Game is in pre-production. The current work focuses on its world, visual direction and interactive storytelling.",url:"prehistoric-survival-game.html",cta:"Explore the game concept"},
+    {keys:["christmas story","book design","book interiors","character design"],reply:"Thomas illustrated Tonyola Eke’s A Christmas Story. His illustration portfolio also includes nonfiction book interiors and character design.",url:"illustration-and-book-design.html",cta:"See the illustrations"},
+    {keys:["filmsense pro","film sense pro","filmsensepro","directing system"],reply:"Thomas Ogun created and developed FilmSense Pro to plan treatments and shots. He used it on Echoes of Existence. His From Prompt to Cinema masterclass explores shot development and sequencing.",url:"filmsensepro.html",cta:"Explore FilmSense Pro"},
+    {keys:["aura","aura manager"],reply:"Aura Manager is a creative planning workspace for ideas, briefs and drafts. It is currently under maintenance.",url:"portfolio.html#aura-manager",cta:"View portfolio note"},
+    {keys:["selected work","project priorities","featured projects","current projects"],reply:"Start with Echoes of Existence and FilmSense Pro, then explore Traditional Pencil Art, Album Campaign Direction and Editorial Identity System.",url:"portfolio.html",cta:"Browse selected work"},
+    {keys:["echoes","echoes of existence"],reply:"Echoes of Existence is an ongoing independent film within the Niger Delta Universe. Scenes 1 and 2 are complete.",url:"echoes-of-existence.html",cta:"View the film"},
+    {keys:["niger delta universe","original intellectual property"],reply:"The Niger Delta Universe is Thomas Ogun’s original story world. Echoes of Existence is a film within it.",url:"niger-delta-universe.html",cta:"Explore the universe"},
+    {keys:["masterclass","education"],reply:"From Prompt to Cinema follows a scene from concept to edit.",url:"education.html",cta:"Explore education"},
     {
       keys: ["hello", "hi", "hey", "good morning", "good afternoon", "good evening"],
       reply: "Hello. I am the automated studio concierge. I can help you explore Thomas Ogun's work, understand services and licensing, or find the right enquiry route.",
@@ -266,14 +315,13 @@ document.addEventListener("DOMContentLoaded", () => {
       cta: "Open Exhibition"
     },
     {
-      keys: ["aura", "manager", "tool", "platform", "asset", "lyrics", "script"],
-      reply: "Aura Manager is Thomas Ogun's creative technology case study. It shows how an early idea became a practical AI-assisted platform for planning, writing and production-ready creative output.",
-      url: "auramanager.html",
-      cta: "Open Aura Manager"
+      keys: ["filmmaking experience","on-set","on set","from concept to camera","production experience","visual storytelling","post-production","traditional filmmaking"],
+      reply: "Thomas Ogun develops treatments and visual identities, directs performances, coordinates production and refines the final edit. His work in cinematography and music video production informs his approach to AI-powered cinema.",
+      url: "creative-direction.html#concept-to-camera", cta: "See the on-set photographs"
     },
     {
       keys: ["video", "film", "cinema", "cinematography", "music"],
-      reply: "The Album Campaign Direction case study shows the strongest moving-image work, including creative leadership, cinematography, editing and cross-country production.",
+      reply: "The Album Campaign Direction case study follows a music release through creative leadership, cinematography, editing and cross-country production.",
       url: "album-campaign-direction.html",
       cta: "View Film Case Study"
     },
@@ -396,7 +444,7 @@ document.addEventListener("DOMContentLoaded", () => {
         <p class="eyebrow">Search</p>
         <h2 id="search-title">Find a page or project</h2>
         <label class="sr-only" for="site-search-input">Search the portfolio</label>
-        <input id="site-search-input" type="search" placeholder="Try Aura Manager, exhibition, AR, cinematography..." data-search-input>
+          <input id="site-search-input" type="search" placeholder="Try FilmSense Pro, exhibition or cinematography" data-search-input>
         <div class="search-results" data-search-results></div>
       </div>
     `;
@@ -438,10 +486,31 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const floatingButton = document.createElement("button");
     floatingButton.className = "floating-concierge";
+    floatingButton.title = "Ask Concierge";
     floatingButton.type = "button";
     floatingButton.setAttribute("data-concierge-open", "");
-    floatingButton.innerHTML = `${iconSpark}<span>Ask Concierge</span>`;
-    document.body.appendChild(floatingButton);
+    floatingButton.innerHTML = '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5H5l-3 2 1.2-6A8.5 8.5 0 1 1 21 11.5Z"/><path d="M7 10h9M7 14h6"/></svg><span>Ask Concierge</span>';
+    floatingButton.setAttribute("aria-label","Open studio concierge");
+    floatingButton.setAttribute("aria-haspopup","dialog");
+    const dock=document.createElement("div"), minimise=document.createElement("button");
+    dock.className="concierge-dock";minimise.type="button";minimise.textContent="×";
+    minimise.setAttribute("aria-label","Minimise concierge launcher");dock.append(floatingButton,minimise);document.body.append(dock);
+    const compact=()=>{dock.classList.add("compact");try{sessionStorage.setItem("studioCompact","1")}catch{}};
+    try{if(sessionStorage.getItem("studioCompact")==="1")compact()}catch{}
+    minimise.onclick=()=>{compact();floatingButton.focus()};
+    let start=null,ignoreClick=false;
+    dock.addEventListener("pointerdown",e=>{start=[e.clientX,e.clientY];ignoreClick=false});
+    dock.addEventListener("pointercancel",()=>{start=null});
+    dock.addEventListener("pointerup",e=>{
+      if(!start)return;
+      const dx=Math.abs(e.clientX-start[0]),dy=Math.abs(e.clientY-start[1]);start=null;
+      if(dx>28&&dx>dy){compact();ignoreClick=true}
+      else if(e.pointerType==="touch"&&dx<10&&dy<10&&floatingButton.contains(e.target)){
+        floatingButton.focus({preventScroll:true});floatingButton.click();ignoreClick=true;
+        setTimeout(()=>{ignoreClick=false},350);
+      }
+    });
+    dock.addEventListener("click",e=>{if(ignoreClick){ignoreClick=false;e.preventDefault();e.stopImmediatePropagation()}},true);
 
     const searchInput = searchDialog.querySelector("[data-search-input]");
     const searchResults = searchDialog.querySelector("[data-search-results]");
@@ -449,17 +518,35 @@ document.addEventListener("DOMContentLoaded", () => {
     const assistantInput = conciergePanel.querySelector("[data-assistant-input]");
     const assistantForm = conciergePanel.querySelector("[data-assistant-form]");
 
+    const openers = new WeakMap();
+    for (const panel of [searchDialog, conciergePanel]) {
+      panel.inert = true;
+      panel.addEventListener("keydown", event => {
+        if (event.key !== "Tab") return;
+        const controls = Array.from(panel.querySelectorAll("a[href],button:not(:disabled),input,textarea")).filter(el => el.getClientRects().length);
+        const first = controls[0], last = controls.at(-1);
+        if (event.shiftKey && document.activeElement === first) {event.preventDefault();last?.focus();}
+        if (!event.shiftKey && document.activeElement === last) {event.preventDefault();first?.focus();}
+      });
+    }
     const setPanelState = (panel, isOpen) => {
+      if(panel===conciergePanel&&!isOpen&&!panel.inert)compact();
+      if (isOpen && panel.inert) openers.set(panel, document.activeElement);
+      if (!isOpen && panel.contains(document.activeElement)) openers.get(panel)?.focus();
+      panel.inert = !isOpen;
       panel.classList.toggle("open", isOpen);
       panel.setAttribute("aria-hidden", String(!isOpen));
       document.body.classList.toggle("tool-open", Boolean(document.querySelector(".search-panel.open, .concierge-panel.open")));
     };
 
+    const featuredRoutes=["echoes-of-existence.html","filmsensepro.html","traditional-pencil-art.html","album-campaign-direction.html","editorial-design-gallery.html"];
+    const priority=url=>featuredRoutes.includes(url)?featuredRoutes.indexOf(url):url==="portfolio.html#aura-manager"?7:6;
+    const orderedSearch=[...siteSearchItems].sort((a,b)=>priority(a.url)-priority(b.url));
     const renderSearchResults = query => {
-      const cleanQuery = query.trim().toLowerCase();
+      const cleanQuery = query.trim().toLowerCase().replace(/filmsensepro/g,"filmsense pro");
       const results = cleanQuery
-        ? siteSearchItems.filter(item => `${item.title} ${item.text}`.toLowerCase().includes(cleanQuery))
-        : siteSearchItems.slice(0, 4);
+        ? orderedSearch.filter(item => `${item.title} ${item.text}`.toLowerCase().includes(cleanQuery))
+        : orderedSearch.slice(0, 5);
 
       searchResults.innerHTML = results.length
         ? results.map(item => `
@@ -486,43 +573,33 @@ document.addEventListener("DOMContentLoaded", () => {
       assistantThread.scrollTop = assistantThread.scrollHeight;
     };
 
-    let conciergeReplyCount = 0;
-    let lastConciergeTopic = null;
-
     const answerConcierge = prompt => {
       const cleanPrompt = prompt.trim();
       if (!cleanPrompt) return;
 
       addAssistantMessage(cleanPrompt, "user");
-      const lowerPrompt = cleanPrompt.toLowerCase();
+      const normalise = text => text.toLowerCase().replace(/[^a-z0-9]+/g," ").trim();
+      const lowerPrompt = " " + normalise(cleanPrompt) + " ";
       const rankedMatches = conciergeReplies
         .map(item => ({
           item,
-          score: item.keys.reduce((total, key) => total + (lowerPrompt.includes(key) ? key.length : 0), 0)
+          score: item.keys.reduce((total, key) => total + (lowerPrompt.includes(" "+normalise(key)+" ") ? key.length : 0), 0)
         }))
         .filter(result => result.score > 0)
         .sort((a, b) => b.score - a.score);
       const match = rankedMatches[0]?.item || null;
-      const conversationalLead = conciergeReplyCount === 0
-        ? "Certainly. "
-        : conciergeReplyCount % 2 === 0
-          ? "Here is the clearest route. "
-          : "Of course. ";
-
+      const pageMatch = siteSearchItems.filter(item=>lowerPrompt.includes(" "+normalise(item.title)+" ")).sort((a,b)=>b.title.length-a.title.length)[0];
       if (match) {
-        const repeatedTopic = lastConciergeTopic === match.cta;
-        const responseLead = repeatedTopic ? "To recap, " : conversationalLead;
-        addAssistantMessage(`${responseLead}${match.reply}`, "bot", { url: match.url, cta: match.cta });
-        lastConciergeTopic = match.cta;
+        addAssistantMessage(match.reply, "bot", { url: match.url, cta: match.cta });
+      } else if(pageMatch){
+        addAssistantMessage(pageMatch.text,"bot",{url:pageMatch.url,cta:pageMatch.title});
       } else {
         addAssistantMessage(
-          "I may not have matched that exactly yet. The Portfolio is the best general starting point. If you are a critic or curator, the Press page provides the concise overview, credits, CV and catalogue.",
+          "I don’t have that detail in the portfolio. You can browse the work by project or contact the studio.",
           "bot",
           { url: "portfolio.html", cta: "Open Portfolio" }
         );
-        lastConciergeTopic = "Open Portfolio";
       }
-      conciergeReplyCount += 1;
     };
 
     renderSearchResults("");
@@ -623,10 +700,11 @@ document.addEventListener("DOMContentLoaded", () => {
         });
         const result = await response.json().catch(() => ({}));
 
-        if (!response.ok || result.success === false) {
+        if (!response.ok || String(result.success) !== "true") {
           throw new Error(result.message || "Registration could not be sent.");
         }
 
+        document.dispatchEvent(new Event("studio:submitted"));
         exhibitionRegisterForm.reset();
         if (statusMessage) {
           statusMessage.textContent = "Thank you. Your registration has been sent successfully. Please check your inbox for future exhibition updates.";
@@ -699,7 +777,7 @@ document.addEventListener("DOMContentLoaded", () => {
         });
         const result = await response.json().catch(() => ({}));
 
-        if (!response.ok || result.success === false) {
+        if (!response.ok || String(result.success) !== "true") {
           throw new Error(result.message || "The enquiry could not be sent.");
         }
 
@@ -709,6 +787,7 @@ document.addEventListener("DOMContentLoaded", () => {
           statusMessage.classList.remove("is-sending", "is-error");
           statusMessage.classList.add("is-success");
         }
+        document.dispatchEvent(new Event("studio:submitted"));
         if (submitButton) submitButton.textContent = "Message Sent";
       } catch (error) {
         if (statusMessage) {
@@ -732,7 +811,7 @@ document.addEventListener("DOMContentLoaded", () => {
     ".catalogue-cover-art .catalogue-image-placeholder",
     ".catalogue-card-image",
     ".catalogue-detail-image",
-    ".masonry-item .portfolio-art-link"
+    "[data-protect-preview]"
   ].join(",");
 
   const protectArtworkPreviews = root => {
@@ -833,7 +912,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   /* Fade-in sections as they enter the viewport. */
-  const revealItems = document.querySelectorAll(".reveal");
+  const revealItems = document.querySelectorAll(".reveal,.work-card");
   if ("IntersectionObserver" in window) {
     const observer = new IntersectionObserver(
       entries => {

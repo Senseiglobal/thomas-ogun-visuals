@@ -14,6 +14,7 @@
 
 <link rel="icon" type="image/png" href="assets/images/tov-favicon.png?v=20260721-logo"><link rel="apple-touch-icon" href="assets/images/tov-favicon.png?v=20260721-logo">
 <link rel="stylesheet" href="assets/css/final-responsive-pass.css?v=20260730-service-frame-spacing">
+  <link rel="stylesheet" href="assets/css/edition.css?v=1">
 </head>
 <body data-page="service-inquiry" class="service-inquiry-page tov-site">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -161,11 +162,11 @@
                 <legend>Who are we speaking with?</legend>
                 <p class="field-intro">Tell us who you are and how you are involved in the project.</p>
                 <div class="field-grid">
-                  <div class="field-group field-wide"><label for="client-name">Full name or company name <span aria-hidden="true">*</span></label><input id="client-name" name="name" type="text" autocomplete="name" required></div>
-                  <div class="field-group"><label for="client-email">Email address <span aria-hidden="true">*</span></label><input id="client-email" name="email" type="email" autocomplete="email" required></div>
+                  <div class="field-group field-wide"><label for="client-name">Full name or company name</label><input id="client-name" name="name" type="text" autocomplete="name" required></div>
+                  <div class="field-group"><label for="client-email">Email address</label><input id="client-email" name="email" type="email" autocomplete="email" required></div>
                   <div class="field-group"><label for="client-phone">Phone or WhatsApp</label><input id="client-phone" name="phone" type="tel" autocomplete="tel"></div>
-                  <div class="field-group"><label for="client-role">Your role <span aria-hidden="true">*</span></label><select id="client-role" name="client_role" required><option value="">Select your role</option><option>Founder or business owner</option><option>Artist or musician</option><option>Producer or project manager</option><option>Marketing or brand lead</option><option>Agency representative</option><option>Private collector</option><option>Other</option></select></div>
-                  <div class="field-group"><label for="client-location">City and timezone <span aria-hidden="true">*</span></label><input id="client-location" name="location_timezone" type="text" placeholder="London, GMT" required></div>
+                  <div class="field-group"><label for="client-role">Your role</label><select id="client-role" name="client_role" required><option value="">Select your role</option><option>Founder or business owner</option><option>Artist or musician</option><option>Producer or project manager</option><option>Marketing or brand lead</option><option>Agency representative</option><option>Private collector</option><option>Other</option></select></div>
+                  <div class="field-group"><label for="client-location">City and timezone</label><input id="client-location" name="location_timezone" type="text" placeholder="London, GMT" required></div>
                 </div>
               </fieldset>
               <div class="brief-actions"><button class="btn btn-primary" type="button" data-next-step>Continue to Project</button></div>
@@ -184,7 +185,7 @@
                   <label><input type="radio" name="project_package" value="Creative Strategy Consultation" required><span><b>Strategy Consultation</b><small>$250</small></span></label>
                 </div>
                 <div class="field-grid">
-                  <div class="field-group field-wide"><label for="project-goal">What is the main goal of this project? <span aria-hidden="true">*</span></label><textarea id="project-goal" name="project_goal" rows="5" minlength="40" placeholder="Describe the outcome, audience and the change you want this work to create." required></textarea><small class="field-hint">A useful answer is at least two or three sentences.</small></div>
+                  <div class="field-group field-wide"><label for="project-goal">What is the main goal of this project?</label><textarea id="project-goal" name="project_goal" rows="5" minlength="40" placeholder="Describe the outcome, audience and the change you want this work to create." required></textarea><small class="field-hint">A useful answer is at least two or three sentences.</small></div>
                   <div class="field-group field-wide"><label for="project-deliverables">Expected deliverables</label><textarea id="project-deliverables" name="deliverables" rows="3" placeholder="For example: one 3-minute film, three cutdowns and delivery masters."></textarea></div>
                   <div class="field-group field-wide"><label for="project-references">Inspiration or reference links</label><textarea id="project-references" name="reference_links" rows="3" placeholder="Share two or three links, one per line. Google Drive, Dropbox, YouTube and website links are welcome."></textarea></div>
                 </div>
@@ -197,9 +198,9 @@
                 <legend>Is the scope ready for review?</legend>
                 <p class="field-intro">Budget and timing help us recommend a realistic approach without unnecessary calls.</p>
                 <div class="field-grid">
-                  <div class="field-group"><label for="project-budget">Working budget in USD <span aria-hidden="true">*</span></label><select id="project-budget" name="budget" required><option value="">Select a range</option><option value="Under $1,000">Under $1,000</option><option value="$1,000 to $2,500">$1,000 to $2,500</option><option value="$2,500 to $5,000">$2,500 to $5,000</option><option value="$5,000 to $10,000">$5,000 to $10,000</option><option value="$10,000+">$10,000+</option><option value="Not confirmed">Not confirmed yet</option></select></div>
-                  <div class="field-group"><label for="project-date">Preferred completion date <span aria-hidden="true">*</span></label><input id="project-date" name="preferred_completion_date" type="date" required></div>
-                  <div class="field-group"><label for="project-timing">Timing <span aria-hidden="true">*</span></label><select id="project-timing" name="timing" required><option value="">Select timing</option><option value="Standard, 5 to 10 business days">Standard, 5 to 10 business days</option><option value="Flexible, more than 10 business days">Flexible, more than 10 business days</option><option value="Rush, under 48 hours">Rush, under 48 hours</option><option value="Weekend request">Weekend request</option></select></div>
+                  <div class="field-group"><label for="project-budget">Working budget in USD</label><select id="project-budget" name="budget" required><option value="">Select a range</option><option value="Under $1,000">Under $1,000</option><option value="$1,000 to $2,500">$1,000 to $2,500</option><option value="$2,500 to $5,000">$2,500 to $5,000</option><option value="$5,000 to $10,000">$5,000 to $10,000</option><option value="$10,000+">$10,000+</option><option value="Not confirmed">Not confirmed yet</option></select></div>
+                  <div class="field-group"><label for="project-date">Preferred completion date</label><input id="project-date" name="preferred_completion_date" type="date" required></div>
+                  <div class="field-group"><label for="project-timing">Timing</label><select id="project-timing" name="timing" required><option value="">Select timing</option><option value="Standard, 5 to 10 business days">Standard, 5 to 10 business days</option><option value="Flexible, more than 10 business days">Flexible, more than 10 business days</option><option value="Rush, under 48 hours">Rush, under 48 hours</option><option value="Weekend request">Weekend request</option></select></div>
                   <div class="field-group"><label for="discovery-source">How did you find the studio?</label><select id="discovery-source" name="discovery_source"><option value="">Select one</option><option>Referral</option><option>Instagram</option><option>LinkedIn</option><option>Google search</option><option>Portfolio or press feature</option><option>Exhibition</option><option>Other</option></select></div>
                   <div class="field-group field-wide"><label for="project-notes">Anything else we should know?</label><textarea id="project-notes" name="additional_notes" rows="4" placeholder="Add stakeholders, approval requirements, existing assets or any constraints."></textarea></div>
                 </div>
@@ -244,7 +245,7 @@
     <div class="shell footer-grid">
       <div><a class="brand footer-brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span><span>Thomas Ogun Visuals</span></a><p>Art, AR, cinematography and direction.</p></div>
       <div><h2>Navigate</h2><ul><li><a href="about.html">About</a></li><li><a href="portfolio.html">Portfolio</a></li><li><a href="exhibition.html">Exhibition</a></li><li><a href="professional-practice.html">Practice</a></li><li><a href="press.html">Press &amp; Curators</a></li><li><a href="artwork-licensing.html">Pricing &amp; Permissions</a></li><li><a href="service-inquiry.html" aria-current="page">Services &amp; Inquiry</a></li><li><a href="contact.html">Contact</a></li></ul></div>
-      <div><h2>Social</h2><ul><li><a href="https://www.instagram.com/iamthomasogun" target="_blank" rel="noopener">Instagram</a></li><li><a href="https://www.linkedin.com/in/ogunthomas/" target="_blank" rel="noopener">LinkedIn</a></li><li><a href="https://www.behance.net/gallery/193446371/Editorial-Layout-Design" target="_blank" rel="noopener">Behance</a></li><li><a href="https://www.tiktok.com/@iamthomasogun" target="_blank" rel="noopener">TikTok</a></li><li><a href="https://github.com/Senseiglobal" target="_blank" rel="noopener">GitHub</a></li></ul></div>
+      <div><h2>Social</h2><ul><li><a href="https://www.instagram.com/iamthomasogun" target="_blank" rel="noopener">Instagram</a></li><li><a href="https://www.linkedin.com/in/ogunthomas/" target="_blank" rel="noopener">LinkedIn</a></li><li><a href="https://www.artstation.com/thomasogun" target="_blank" rel="noopener" aria-label="ArtStation profile">ArtStation</a></li><li><a href="https://www.behance.net/gallery/193446371/Editorial-Layout-Design" target="_blank" rel="noopener">Behance</a></li><li><a href="https://www.tiktok.com/@iamthomasogun" target="_blank" rel="noopener">TikTok</a></li><li><a href="https://github.com/Senseiglobal" target="_blank" rel="noopener">GitHub</a></li></ul></div>
       <div class="service-footer-contact"><h2>Project Desk</h2><p>Qualified briefs are reviewed Monday to Friday.</p><a href="mailto:contact@thomasogunvisuals.com">contact@thomasogunvisuals.com</a></div>
     </div>
     <p class="copyright">&copy; 2026 Thomas Ogun Visuals. All Rights Reserved.</p>
