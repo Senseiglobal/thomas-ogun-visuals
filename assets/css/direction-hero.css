@@ -19,7 +19,7 @@ body[data-page=creative-direction] .creative-direction-hero.shell .creative-dire
 .creative-direction-hero-copy h1{text-wrap:balance}
 .creative-direction-hero-copy p,.creative-direction-hero-data small{text-wrap:pretty}
 body[data-page=creative-direction] .creative-direction-hero.shell .creative-direction-hero-media {
-  grid-area:photo;align-self:stretch;width:100%;max-width:none;
+  grid-area:photo;align-self:start;width:100%;max-width:none;
   aspect-ratio:3/2;border:0;padding:0;border-radius:var(--radius-card);
 }
 .creative-direction-hero.shell .creative-direction-hero-media img {

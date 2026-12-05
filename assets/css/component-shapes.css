@@ -63,4 +63,9 @@
   .tov-site .concierge-dock button:hover{color:var(--accent)!important}
   .tov-site .concierge-dock .floating-concierge span{display:inline!important;position:static!important;clip:auto!important;clip-path:none!important;width:auto!important;height:auto!important}
   .tov-site .concierge-dock.compact button:last-child,.tov-site .concierge-dock.compact .floating-concierge span{display:none!important}
+  @media(max-width:768px){
+    .tov-site .concierge-dock button:last-child,.tov-site .concierge-dock .floating-concierge span{display:none!important}
+    .tov-site .concierge-dock{border-radius:50%}
+    .tov-site .concierge-dock button.floating-concierge{width:48px!important;height:48px!important;border-radius:50%!important}
+  }
 }
