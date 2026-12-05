@@ -114,7 +114,6 @@ html[data-theme="light"] .service-inquiry-page {
 
 .service-heading h2,
 .service-process-grid h2,
-.brief-intro h2,
 .service-terms-grid h2 {
   font-size: clamp(2.7rem, 5.5vw, 5.4rem);
   letter-spacing: -0.04em;
@@ -282,8 +281,14 @@ html[data-theme="light"] .service-inquiry-page {
 }
 
 .brief-intro {
+  container-type: inline-size;
   position: sticky;
   top: 120px;
+}
+
+/* Scale to the brief sidebar, not the full browser window. */
+.service-inquiry-page .brief-intro h2 {
+  font-size: clamp(1.9rem, 11.5cqi, 2.85rem);
 }
 
 .brief-readiness,

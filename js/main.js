@@ -223,8 +223,8 @@ document.addEventListener("DOMContentLoaded", () => {
     {title:"HARD LIFE",url:"creative-direction.html#hard-life",text:"Remote creative direction for K-FLO. Music video in development."},
     {title:"Creative Technology",url:"creative-technology.html",text:"FilmSense Pro, creative planning tools and game development."},
     {"title":"Aura Manager","url":"portfolio.html#aura-manager","text":"Creative workspace for ideas, briefs and drafts. Currently under maintenance."},
-    {"title":"Echoes of Existence","url":"echoes-of-existence.html","text":"Independent film in the Niger Delta Universe."},
-    {"title":"From Prompt to Cinema","url":"education.html","text":"Education and masterclasses."},
+    {"title":"Echoes of Existence","url":"echoes-of-existence.html","text":"Original African mythological fantasy written and directed by Thomas Ogun."},
+    {"title":"From Prompt to Cinema","url":"education.html","text":"Student practice workbook, shot continuity, directing, sound and editing."},
     {"title":"Prehistoric Survival Game","url":"prehistoric-survival-game.html","text":"Interactive project in pre-production."},
     {"title":"The Gods Eyes","url":"the-gods-eyes.html","text":"Art and augmented reality."},
     {"title":"The Ancestral Being","url":"the-ancestral-being.html","text":"Art and augmented reality."},
@@ -292,6 +292,7 @@ document.addEventListener("DOMContentLoaded", () => {
   ];
 
   const conciergeReplies = [
+    {keys:["unreleased","spoiler","screenplay download","full screenplay","private documents","recommendation letters"],reply:"Only the approved film description and public excerpt are available here. The production archive and private records are not shared.",url:"echoes-of-existence.html",cta:"View the public film page"},
     {keys:["creative journey","creative background","career","beat234","music production","artistic foundations"],reply:"Thomas founded Beat234.com in 2015 to connect producers with artists. Drawing and illustration underpin his visual work; music, film editing and augmented reality bring timing and movement into it.",url:"about.html",cta:"Read the artist’s story"},
     {keys:["hard life","k-flo","remote direction"],reply:"HARD LIFE is a music video in development for K-FLO. Thomas is shaping the treatment and visual direction remotely between Nigeria and the United Kingdom.",url:"creative-direction.html#hard-life",cta:"View HARD LIFE"},
     {keys:["game development","prehistoric","survival game"],reply:"The Prehistoric Survival Game is in pre-production. The current work focuses on its world, visual direction and interactive storytelling.",url:"prehistoric-survival-game.html",cta:"Explore the game concept"},
@@ -299,9 +300,9 @@ document.addEventListener("DOMContentLoaded", () => {
     {keys:["filmsense pro","film sense pro","filmsensepro","directing system"],reply:"Thomas Ogun created and developed FilmSense Pro to plan treatments and shots. He used it on Echoes of Existence. His From Prompt to Cinema masterclass explores shot development and sequencing.",url:"filmsensepro.html",cta:"Explore FilmSense Pro"},
     {keys:["aura","aura manager"],reply:"Aura Manager is a creative planning workspace for ideas, briefs and drafts. It is currently under maintenance.",url:"portfolio.html#aura-manager",cta:"View portfolio note"},
     {keys:["selected work","project priorities","featured projects","current projects"],reply:"Start with Echoes of Existence and FilmSense Pro, then explore Traditional Pencil Art, Album Campaign Direction and Editorial Identity System.",url:"portfolio.html",cta:"Browse selected work"},
-    {keys:["echoes","echoes of existence"],reply:"Echoes of Existence is an ongoing independent film within the Niger Delta Universe. Scenes 1 and 2 are complete.",url:"echoes-of-existence.html",cta:"View the film"},
+    {keys:["echoes","echoes of existence"],reply:"Thomas Ogun created the story and characters and wrote and directs this independent African mythological fantasy. The film explores compassion, sacrifice and identity. Scenes 1 and 2 are complete.",url:"echoes-of-existence.html",cta:"View the film"},
     {keys:["niger delta universe","original intellectual property"],reply:"The Niger Delta Universe is Thomas Ogun’s original story world. Echoes of Existence is a film within it.",url:"niger-delta-universe.html",cta:"Explore the universe"},
-    {keys:["masterclass","education"],reply:"From Prompt to Cinema follows a scene from concept to edit.",url:"education.html",cta:"Explore education"},
+    {keys:["masterclass","education","from prompt to cinema","workbook"],reply:"Thomas developed From Prompt to Cinema from his directing practice. Its workbook teaches visual continuity, camera choices and editing with off-screen sound. The exercises are for private study.",url:"education.html",cta:"Explore education"},
     {
       keys: ["hello", "hi", "hey", "good morning", "good afternoon", "good evening"],
       reply: "Hello. I am the automated studio concierge. I can help you explore Thomas Ogun's work, understand services and licensing, or find the right enquiry route.",

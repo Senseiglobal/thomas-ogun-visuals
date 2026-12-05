@@ -64,7 +64,19 @@ body[data-page="auramanager"] .aura-how-section .section-heading{display:grid;ga
 body[data-page="auramanager"] .aura-how-section .section-heading .eyebrow,body[data-page="auramanager"] .aura-how-section .section-heading h2{grid-column:auto;margin:0;}
 body[data-page="auramanager"] .aura-how-section .section-heading h2{font-size:clamp(1.55rem,4.25vw,3.35rem);line-height:1.08;max-width:none;}
 @media(max-width:640px){body[data-page="portfolio"] .page-hero :where(h1,.hero-title),.portfolio-page .page-hero :where(h1,.hero-title){font-size:clamp(2.1rem,9vw,3.25rem)!important;max-width:18ch!important;text-wrap:balance;}}
-body[data-page="service-inquiry"] .service-hero,body[data-page="service-inquiry"] .page-hero,body[data-page="service-inquiry"] .hero{background-image:linear-gradient(90deg,rgba(20,20,20,.86),rgba(20,20,20,.55)),url("../images/service-inquiry-hero.webp")!important;background-size:cover!important;background-position:center 42%!important;color:var(--tov-cream)!important;}
+body[data-page="service-inquiry"] .service-hero{background:var(--brand-plum);color:var(--brand-cream);position:relative;isolation:isolate;padding-block:clamp(48px,7vw,110px)}
+body[data-page="service-inquiry"] .service-hero::before{content:"";position:absolute;inset:0 0 0 48%;z-index:-1;background:linear-gradient(90deg,var(--brand-plum),transparent 24%),url("../images/service-inquiry-hero.webp") center 19%/cover no-repeat}
+body[data-page="service-inquiry"] .service-hero .service-hero-copy{display:grid;align-content:center;gap:var(--heading-gap);max-width:100%;color:var(--brand-cream)}
+body[data-page="service-inquiry"] .service-hero-copy>:is(h1,p,.button-row){margin:0;color:inherit}
+body[data-page="service-inquiry"] .service-hero-copy .service-response{font-size:.9375rem}
+body[data-page="service-inquiry"] main>.service-agency-note{width:auto;max-width:min(72rem,calc(100% - 2 * var(--page-edge)));margin:var(--editorial-gutter) auto 0;padding:var(--content-inset);background:var(--bg-soft);color:var(--ink);border:0}
+body[data-page="service-inquiry"] main>.service-agency-note :is(h2,p){color:inherit;opacity:1;margin:0}
+body[data-page="service-inquiry"] main>.service-agency-note p{margin-top:.5rem}
+@media(max-width:640px){body[data-page="service-inquiry"] .service-hero{padding-block:0 40px!important}}
+html body[data-page="professional-practice"] .page-hero{background-position:50% 24%!important}
+.tov-site :is(.about-portrait,.press-portrait,.campaign-hero-media) img{object-position:center 24%}
+@media(min-width:761px){body[data-page="service-inquiry"] .service-hero .service-hero-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:var(--editorial-gutter)}}
+@media(max-width:760px){body[data-page="service-inquiry"] .service-hero{padding:0 0 40px}body[data-page="service-inquiry"] .service-hero::before{position:relative;display:block;inset:auto;height:clamp(200px,56vw,350px);background:linear-gradient(0deg,var(--brand-plum),transparent 24%),url("../images/service-inquiry-hero.webp") center 22%/cover no-repeat}body[data-page="service-inquiry"] .service-hero .service-hero-grid{grid-template-columns:minmax(0,1fr);margin-top:16px}}
 .floating-concierge{max-width:min(92vw,220px);}
 .concierge-panel,.studio-concierge{max-width:min(92vw,420px);max-height:82vh;overflow:auto;}
 .concierge-panel :where(h2,h3),.studio-concierge :where(h2,h3){font-size:clamp(1.7rem,6vw,2.4rem);line-height:1.05;text-wrap:balance;}
@@ -137,14 +149,14 @@ body[data-page="index"] .home-illustration-feature-copy h2{max-width:12ch;}
 body[data-page="index"] .home-illustration-feature-copy>p:not(.eyebrow){max-width:34rem;}
 body[data-page="index"] .home-illustration-feature-copy .text-link{display:inline-flex;margin-top:clamp(.9rem,2vw,1.4rem);}
 body[data-page="index"] .home-illustration-stack{display:block;isolation:isolate;margin-inline:auto;max-width:500px;min-height:clamp(320px,38vw,480px);position:relative;text-decoration:none;width:100%;}
-body[data-page="index"] .home-illustration-stack-card{background:var(--brand-plum-soft);border:1px solid rgba(255,245,225,.28);border-radius:14px;box-shadow:0 22px 48px rgba(5,2,10,.3);display:block;inset:0;overflow:hidden;position:absolute;transition:transform 360ms ease,box-shadow 360ms ease;}
+body[data-page="index"] .home-illustration-stack-card{background:var(--brand-plum-soft);border:1px solid rgba(255,245,225,.28);border-radius:14px;box-shadow:0 5px 12px rgba(5,2,10,.25);display:block;inset:13%;overflow:hidden;position:absolute;transition:transform 360ms ease,box-shadow 360ms ease;}
 body[data-page="index"] .home-illustration-stack-card img{display:block;height:100%;object-fit:cover;width:100%;}
 body[data-page="index"] .home-illustration-stack-card-back{transform:rotate(7deg) translate(6%,4%);z-index:1;}
 body[data-page="index"] .home-illustration-stack-card-middle{transform:rotate(-5deg) translate(-4%,2%);z-index:2;}
 body[data-page="index"] .home-illustration-stack-card-front{z-index:3;}
 body[data-page="index"] .home-illustration-stack-card-front::after{background:linear-gradient(180deg,transparent 52%,rgba(8,3,15,.82));content:"";inset:0;pointer-events:none;position:absolute;}
 body[data-page="index"] .home-illustration-stack-label{bottom:clamp(1rem,3vw,1.7rem);color:var(--brand-cream);font-size:clamp(1.1rem,2vw,1.55rem);font-weight:800;left:clamp(1rem,3vw,1.7rem);letter-spacing:-.025em;position:absolute;z-index:1;}
-@media(hover:hover){body[data-page="index"] .home-illustration-stack:hover .home-illustration-stack-card-front{box-shadow:0 30px 58px rgba(5,2,10,.48);transform:translateY(-8px);}body[data-page="index"] .home-illustration-stack:hover .home-illustration-stack-card-back{transform:rotate(9deg) translate(7%,5%);}body[data-page="index"] .home-illustration-stack:hover .home-illustration-stack-card-middle{transform:rotate(-7deg) translate(-5%,3%);}}
+@media(hover:hover){body[data-page="index"] .home-illustration-stack:hover .home-illustration-stack-card-front{transform:translateY(-3px)}body[data-page="index"] .home-illustration-stack:hover .home-illustration-stack-card-back{transform:rotate(8deg) translate(6%,4%)}}
 
 body[data-page="illustration-and-book-design"] .illustration-archive-hero{background:var(--brand-plum);color:var(--brand-cream);min-height:clamp(430px,63svh,700px);display:flex;align-items:flex-end;}
 body[data-page="illustration-and-book-design"] .illustration-archive-hero .shell{padding-bottom:clamp(3.5rem,8vw,7rem);}

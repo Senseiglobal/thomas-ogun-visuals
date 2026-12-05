@@ -1,5 +1,6 @@
 /* Geometry only: the rhythm layer supersedes legacy page-specific spacing. */
 :root{
+ --editorial-gutter:clamp(24px,4.65vw,64px);
  --grid-gutter:clamp(20px,calc(16px + 1vw),32px);
  --content-inset:clamp(16px,calc(12px + 1vw),28px);
  --page-edge:clamp(20px,5vw,24px);
@@ -7,6 +8,8 @@
  --heading-gap:clamp(16px,1.8vw,24px);
 }
 @layer rhythm{
+ .tov-site :where(.home-illustration-feature-grid,.home-featured-video .shell,.studio-feature,.hard-life-feature,.character-study-layout,.campaign-step,.creative-direction-hero-grid){gap:var(--editorial-gutter)!important}
+ .tov-site :where(.home-illustration-feature-grid,.studio-feature,.campaign-step,.character-study-layout)>*{min-width:0}
  .tov-site{--reading-size:clamp(1rem,.97rem + .2vw,1.125rem);--reading-leading:1.67;--reading-measure:70ch}
  .tov-site :where(.section-heading,.text-stack,.record-row,.folio-heading) :is(h2,h3)+p{margin-block-start:var(--heading-gap)!important}
  .tov-site :where(.text-stack,.record-row,.studio-index) p+p{margin-block-start:var(--paragraph-gap)}
