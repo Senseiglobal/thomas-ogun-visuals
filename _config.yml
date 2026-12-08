@@ -1,0 +1,11 @@
+# Additional GitHub Pages exclusions. Not an access-control mechanism for the repository.
+exclude:
+  - documents/artist-application-package
+  - tools
+  - server
+  - tmp
+  - output
+  - dist
+  - artifacts
+  - AGENTS.md
+  - README.md

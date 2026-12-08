@@ -293,3 +293,15 @@ html[data-theme] .tov-site .haptic-preference[aria-pressed=true]{background:var(
 
 
 
+.tov-site .front-text .platform-positioning { color:var(--ink); max-width:40ch; }
+.tov-site .nav-dropdown[open] .nav-dropdown-menu { max-height:65vh; overflow-y:auto; }
+@media(min-width:1100px) {
+  .tov-site .nav-dropdown[open] .nav-dropdown-menu { grid-template-columns:repeat(2,max-content); }
+}
+.publication-shelf {padding-block:clamp(2rem,5vw,4rem)}
+.book-line {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:2rem;margin-block-start:1.5rem}
+.book-line article {min-width:0}
+.book-face {display:flex;align-items:flex-end;justify-content:center;height:clamp(13rem,24vw,18rem);padding-inline:1rem;border-bottom:4px solid var(--accent)}
+.book-face img {display:block;width:auto;max-width:100%;height:auto;max-height:100%;object-fit:contain;box-shadow:0 3px 8px #0003}
+.book-line h3 {margin-block:1rem .3rem;font-size:clamp(1.4rem,2.3vw,2rem)}
+.book-line p {margin-block:.4rem}
