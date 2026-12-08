@@ -156,12 +156,20 @@ document.addEventListener("DOMContentLoaded", () => {
     navMenu.innerHTML = `
       <li><a href="/"${currentAttribute(currentFile === "/")}>Home</a></li>
       <li><a href="/about/"${currentAttribute(currentFile === "/about/")}>About</a></li>
+      <li><a href="/journal/"${currentAttribute(currentFile.startsWith("/journal/"))}>Journal</a></li>
       <li><a href="/portfolio/"${workPages.has(currentFile) ? ' class="is-section-current"' : ""}${currentAttribute(currentFile === "/portfolio/")}>Selected Work</a></li>
       <li><a href="/exhibition/"${exhibitionPages.has(currentFile) ? ' class="is-section-current"' : ""}${currentAttribute(currentFile === "/exhibition/")}>Exhibition</a></li>
       <li class="nav-more-item">
         <details class="nav-dropdown">
           <summary${explorePages.has(currentFile) ? ' class="is-section-current"' : ""}>Explore</summary>
           <ul class="nav-dropdown-menu">
+            <li><a href="/cinematography/">Film &amp; Moving Image</a></li>
+            <li><a href="/exhibition/">Immersive Art &amp; AR</a></li>
+            <li><a href="/prehistoric-survival-game/">Games &amp; Interactive Experiences</a></li>
+            <li><a href="/visual-arts/">Visual Arts</a></li>
+            <li><a href="/music-and-sound/">Music &amp; Sound</a></li>
+            <li><a href="/publications/">Publications</a></li>
+            <li><a href="/collaborations/">Collaborations</a></li>
             <li><a href="/creative-technology/">Creative Technology</a></li>
             <li><a href="/filmsensepro/"${currentAttribute(currentFile === "/filmsensepro/")}>FilmSense Pro</a></li>
             <li><a href="/niger-delta-universe/">Niger Delta Universe</a></li>
@@ -169,7 +177,7 @@ document.addEventListener("DOMContentLoaded", () => {
             <li><a href="/education/">Education</a></li>
             <li><a href="/service-inquiry/"${currentAttribute(currentFile === "/service-inquiry/")}>Services &amp; Inquiry</a></li>
             <li><a href="/professional-practice/"${currentAttribute(currentFile === "/professional-practice/")}>Professional Practice</a></li>
-            <li><a href="/press/"${currentAttribute(currentFile === "/press/")}>Press &amp; Curators</a></li>
+            <li><a href="/press/"${currentAttribute(currentFile === "/press/")}>Press &amp; Recognition</a></li>
             <li><a href="/artwork-licensing/"${currentAttribute(currentFile === "/artwork-licensing/")}>Artwork Shop</a></li>
           </ul>
         </details>
@@ -177,6 +185,11 @@ document.addEventListener("DOMContentLoaded", () => {
       <li><a href="/contact/"${currentAttribute(currentFile === "/contact/")}>Contact</a></li>
     `;
 
+    const currentExploreLink = Array.from(navMenu.querySelectorAll(".nav-dropdown-menu a")).find(a=>a.pathname===currentFile);
+    if(currentExploreLink){
+      currentExploreLink.setAttribute("aria-current","page");
+      navMenu.querySelector(".nav-dropdown summary")?.classList.add("is-section-current");
+    }
     document.addEventListener("click", event => {
       document.querySelectorAll(".nav-dropdown[open]").forEach(dropdown => {
         if (!dropdown.contains(event.target)) {
@@ -277,6 +290,12 @@ document.addEventListener("DOMContentLoaded", () => {
   applyTheme(getStoredTheme());
 
   const siteSearchItems = [
+    {title:"Music & Sound",url:"/music-and-sound/",text:"Music & Sound from Thomas Ogun Visuals."},
+    {title:"Publications",url:"/publications/",text:"Publications from Thomas Ogun Visuals."},
+    {title:"Studio journal",url:"/journal/",text:"Studio journal from Thomas Ogun Visuals."},
+    {title:"Media kit",url:"/media-kit/",text:"Media kit from Thomas Ogun Visuals."},
+    {title:"Collaborations",url:"/collaborations/",text:"Collaborations from Thomas Ogun Visuals."},
+    {title:"Visual arts",url:"/visual-arts/",text:"Visual arts from Thomas Ogun Visuals."},
     {title:"Thomas Ogun Visuals",url:"/",text:"Studio homepage and selected projects."},
     {title:"Niger Delta Universe",url:"/niger-delta-universe/",text:"Original story world and setting for Echoes of Existence."},
     {title:"Album Campaign Direction",url:"/album-campaign-direction/",text:"Vorstar’s OMO campaign, music video and visual identity."},
@@ -287,7 +306,8 @@ document.addEventListener("DOMContentLoaded", () => {
     {"title":"Aura Manager","url":"/portfolio/#aura-manager","text":"Creative workspace for ideas, briefs and drafts. Currently under maintenance."},
     {"title":"Echoes of Existence","url":"/echoes-of-existence/","text":"Original African mythological fantasy written and directed by Thomas Ogun."},
     {"title":"From Prompt to Cinema","url":"/education/","text":"Student practice workbook, shot continuity, directing, sound and editing."},
-    {"title":"Prehistoric Survival Game","url":"/prehistoric-survival-game/","text":"Interactive project in pre-production."},
+    {"title":"Prehistoric Earth","url":"/prehistoric-survival-game/","text":"Mobile-first Unity survival game in pre-production. Android first; possible iOS; Windows PC / Steam conditional on mobile success."},
+    {"title":"Prehistoric Earth: Public White Paper","url":"/journal/prehistoric-earth-official-public-white-paper/","text":"Version 0.2 · December 2026. Mobile-first strategy, Unity and pre-production roadmap."},
     {"title":"The Gods Eyes","url":"/the-gods-eyes/","text":"Art and augmented reality."},
     {"title":"The Ancestral Being","url":"/the-ancestral-being/","text":"Art and augmented reality."},
     {"title":"Illustration and Book Design","url":"/illustration-and-book-design/","text":"Publishing and character design."},
@@ -357,7 +377,8 @@ document.addEventListener("DOMContentLoaded", () => {
     {keys:["unreleased","spoiler","screenplay download","full screenplay","private documents","recommendation letters"],reply:"Only the approved film description and public excerpt are available here. The production archive and private records are not shared.",url:"/echoes-of-existence/",cta:"View the public film page"},
     {keys:["creative journey","creative background","career","beat234","music production","artistic foundations"],reply:"Thomas founded Beat234.com in 2015 to connect producers with artists. Drawing and illustration underpin his visual work; music, film editing and augmented reality bring timing and movement into it.",url:"/about/",cta:"Read the artist’s story"},
     {keys:["hard life","K. FLOW","remote direction"],reply:"HARD LIFE is a music video in development for K. FLOW. Thomas is shaping the treatment and visual direction remotely between Nigeria and the United Kingdom.",url:"/creative-direction/#hard-life",cta:"View HARD LIFE"},
-    {keys:["game development","prehistoric","survival game"],reply:"The Prehistoric Survival Game is in pre-production. The current work focuses on its world, visual direction and interactive storytelling.",url:"/prehistoric-survival-game/",cta:"Explore the game concept"},
+    {keys:["prehistoric earth white paper","prehistoric earth public white paper"],reply:"Prehistoric Earth’s public white paper (version 0.2, December 2026) describes the mobile-first strategy and proposed development roadmap.",url:"/journal/prehistoric-earth-official-public-white-paper/",cta:"Read the white paper"},
+    {keys:["game development","prehistoric","survival game"],reply:"Prehistoric Earth is a mobile-first survival game in pre-production, using Unity. Android is the initial target. iOS may follow, and a Windows PC edition via Steam depends on commercial success on mobile. No release date is confirmed.",url:"/prehistoric-survival-game/",cta:"Explore the game concept"},
     {keys:["christmas story","book design","book interiors","character design"],reply:"Thomas illustrated Tonyola Eke’s A Christmas Story. His illustration portfolio also includes nonfiction book interiors and character design.",url:"/illustration-and-book-design/",cta:"See the illustrations"},
     {keys:["filmsense pro","film sense pro","filmsensepro","directing system"],reply:"Thomas Ogun created and developed FilmSense Pro to plan treatments and shots. He used it on Echoes of Existence. His From Prompt to Cinema masterclass explores shot development and sequencing.",url:"/filmsensepro/",cta:"Explore FilmSense Pro"},
     {keys:["aura","aura manager"],reply:"Aura Manager is a creative planning workspace for ideas, briefs and drafts. It is currently under maintenance.",url:"/portfolio/#aura-manager",cta:"View portfolio note"},
