@@ -373,103 +373,6 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   ];
 
-  const conciergeReplies = [
-    {keys:["unreleased","spoiler","screenplay download","full screenplay","private documents","recommendation letters"],reply:"Only the approved film description and public excerpt are available here. The production archive and private records are not shared.",url:"/echoes-of-existence/",cta:"View the public film page"},
-    {keys:["creative journey","creative background","career","beat234","music production","artistic foundations"],reply:"Thomas founded Beat234.com in 2015 to connect producers with artists. Drawing and illustration underpin his visual work; music, film editing and augmented reality bring timing and movement into it.",url:"/about/",cta:"Read the artist’s story"},
-    {keys:["hard life","K. FLOW","remote direction"],reply:"HARD LIFE is a music video in development for K. FLOW. Thomas is shaping the treatment and visual direction remotely between Nigeria and the United Kingdom.",url:"/creative-direction/#hard-life",cta:"View HARD LIFE"},
-    {keys:["prehistoric earth white paper","prehistoric earth public white paper"],reply:"Prehistoric Earth’s public white paper (version 0.2, December 2026) describes the mobile-first strategy and proposed development roadmap.",url:"/journal/prehistoric-earth-official-public-white-paper/",cta:"Read the white paper"},
-    {keys:["game development","prehistoric","survival game"],reply:"Prehistoric Earth is a mobile-first survival game in pre-production, using Unity. Android is the initial target. iOS may follow, and a Windows PC edition via Steam depends on commercial success on mobile. No release date is confirmed.",url:"/prehistoric-survival-game/",cta:"Explore the game concept"},
-    {keys:["christmas story","book design","book interiors","character design"],reply:"Thomas illustrated Tonyola Eke’s A Christmas Story. His illustration portfolio also includes nonfiction book interiors and character design.",url:"/illustration-and-book-design/",cta:"See the illustrations"},
-    {keys:["filmsense pro","film sense pro","filmsensepro","directing system"],reply:"Thomas Ogun created and developed FilmSense Pro to plan treatments and shots. He used it on Echoes of Existence. His From Prompt to Cinema masterclass explores shot development and sequencing.",url:"/filmsensepro/",cta:"Explore FilmSense Pro"},
-    {keys:["aura","aura manager"],reply:"Aura Manager is a creative planning workspace for ideas, briefs and drafts. It is currently under maintenance.",url:"/portfolio/#aura-manager",cta:"View portfolio note"},
-    {keys:["selected work","project priorities","featured projects","current projects"],reply:"Start with Echoes of Existence and FilmSense Pro, then explore Traditional Pencil Art, Album Campaign Direction and Editorial Identity System.",url:"/portfolio/",cta:"Browse selected work"},
-    {keys:["echoes","echoes of existence"],reply:"Thomas Ogun created the story and characters and wrote and directs this independent African mythological fantasy. The film explores compassion, sacrifice and identity. Scenes 1 and 2 are complete.",url:"/echoes-of-existence/",cta:"View the film"},
-    {keys:["niger delta universe","original intellectual property"],reply:"The Niger Delta Universe is Thomas Ogun’s original story world. Echoes of Existence is a film within it.",url:"/niger-delta-universe/",cta:"Explore the universe"},
-    {keys:["masterclass","education","from prompt to cinema","workbook"],reply:"Thomas developed From Prompt to Cinema from his directing practice. Its workbook teaches visual continuity, camera choices and editing with off-screen sound. The exercises are for private study.",url:"/education/",cta:"Explore education"},
-    {
-      keys: ["hello", "hi", "hey", "good morning", "good afternoon", "good evening"],
-      reply: "Hello. I am the automated studio concierge. I can help you explore Thomas Ogun's work, understand services and licensing, or find the right enquiry route.",
-      url: "/portfolio/",
-      cta: "Explore Selected Work"
-    },
-    {
-      keys: ["exhibition", "identity", "spirituality", "installation", "augmented reality", "ar work"],
-      reply: "Identity & Spirituality is the best starting point. It brings together the physical artworks, AR experiences, catalogue, installation records and the ideas behind the exhibition.",
-      url: "/exhibition/",
-      cta: "Open Exhibition"
-    },
-    {
-      keys: ["filmmaking experience","on-set","on set","from concept to camera","production experience","visual storytelling","post-production","traditional filmmaking"],
-      reply: "Thomas Ogun develops treatments and visual identities, directs performances, coordinates production and refines the final edit. His work in cinematography and music video production informs his approach to AI-powered cinema.",
-      url: "/creative-direction/#concept-to-camera", cta: "See the on-set photographs"
-    },
-    {
-      keys: ["video", "film", "cinema", "cinematography", "music"],
-      reply: "The Album Campaign Direction case study follows a music release through creative leadership, cinematography, editing and cross-country production.",
-      url: "/album-campaign-direction/",
-      cta: "View Film Case Study"
-    },
-    {
-      keys: ["critic", "curator", "press", "review", "interview", "cv"],
-      reply: "The Press and Curatorial Information page presents the artist overview, selected projects, verified credits, CV, catalogue and direct review contacts in one concise route.",
-      url: "/press/",
-      cta: "Open Press Page"
-    },
-    {
-      keys: ["archive", "documentation", "publication", "research"],
-      reply: "Professional Practice collects exhibition documentation, process notes, publications and technical research.",
-      url: "/professional-practice/",
-      cta: "Open Practice"
-    },
-    {
-      keys: ["consultation", "calendly", "schedule", "session", "strategy call"],
-      reply: "The Creative Strategy Consultation is a confirmed 60-minute session. Submit the short brief, complete the secure Stripe payment, and Stripe will take you to Calendly to choose your time.",
-      url: "/service-inquiry/#focused-session",
-      cta: "View 60-Minute Consultation"
-    },
-    {
-      keys: ["license", "licence", "licensing", "permission", "buy art", "purchase artwork", "download", "commercial use", "personal use"],
-      reply: "The Artwork Shop keeps every artwork, price and purchase option together. Personal collector files and commercial licences have separate secure checkout buttons, and both AR experiences can be downloaded from the same page.",
-      url: "/artwork-licensing/",
-      cta: "Open Artwork Shop"
-    },
-    {
-      keys: ["pencil", "graphite", "traditional art", "sketch", "drawing"],
-      reply: "The Traditional Pencil Art gallery presents graphite studies rooted in observation, spirituality and identity. It is a useful view of the handmade foundation behind the wider digital practice.",
-      url: "/traditional-pencil-art/",
-      cta: "Open Pencil Art Gallery"
-    },
-    {
-      keys: ["editorial", "illustration", "album art", "cover design", "brand design"],
-      reply: "The editorial gallery brings together illustration, campaign systems, album artwork and brand-focused design. It shows how one visual idea is adapted across formats without losing its character.",
-      url: "/editorial-design-gallery/",
-      cta: "Open Editorial Gallery"
-    },
-    {
-      keys: ["turnaround", "deadline", "rush", "weekend", "deposit", "process", "how it works"],
-      reply: "Standard projects usually take 5 to 10 business days. The studio reviews briefs within 24 to 48 hours, and approved work is secured with a signed agreement and 50% deposit. Rush or weekend delivery carries a 25% premium.",
-      url: "/service-inquiry/#project-brief",
-      cta: "Review the Project Process"
-    },
-    {
-      keys: ["price", "pricing", "budget", "quote", "cost", "service", "project", "commission", "hire", "collaborate", "book"],
-      reply: "The Services & Inquiry page shows indicative USD ranges for film, creative direction, illustration, content systems, AR prototypes and the 60-minute strategy consultation. A short brief helps the studio recommend the right scope.",
-      url: "/service-inquiry/",
-      cta: "Start Project Inquiry"
-    },
-    {
-      keys: ["contact", "email", "phone", "whatsapp", "location"],
-      reply: "You can reach the studio through the contact page. Project briefs are best submitted through Services & Inquiry so the team receives your goals, budget and timing together.",
-      url: "/contact/",
-      cta: "Contact the Studio"
-    },
-    {
-      keys: ["thank", "thanks", "helpful", "great"],
-      reply: "You are welcome. Ask another question whenever you are ready, or use the portfolio to continue exploring the work.",
-      url: "/portfolio/",
-      cta: "Continue to Portfolio"
-    }
-  ];
 
   const iconSearch = `
     <svg aria-hidden="true" viewBox="0 0 24 24" focusable="false">
@@ -490,7 +393,7 @@ document.addEventListener("DOMContentLoaded", () => {
       <path class="theme-icon-moon" d="M20 14.6A7.8 7.8 0 0 1 9.4 4a8.2 8.2 0 1 0 10.6 10.6z"></path>
     </svg>`;
 
-  /* Site-wide search and assistant shell. Replace the local replies with an AI API later. */
+  /* Site-wide search and public-content concierge. No questions leave the browser. */
   const createConciergeTools = () => {
     if (!nav || document.querySelector("[data-search-toggle]")) return;
 
@@ -547,23 +450,24 @@ document.addEventListener("DOMContentLoaded", () => {
           <span class="assistant-mark">${iconSpark}</span>
           <div>
             <p class="eyebrow">Studio Concierge</p>
-            <h2 id="concierge-title">Ask me anything</h2>
+            <h2 id="concierge-title">How can I help?</h2>
           </div>
         </div>
-        <div class="assistant-thread" data-assistant-thread>
-          <div class="assistant-message assistant-message-bot">Hello. I am the automated studio concierge. Tell me what you are looking for and I will guide you to the most useful work, service or booking route.</div>
+        <div class="assistant-thread" role="log" aria-label="Conversation" aria-live="polite" aria-relevant="additions" data-assistant-thread>
         </div>
         <div class="quick-prompts" aria-label="Suggested questions">
-          <button type="button" data-prompt="Show me the exhibition">Exhibition</button>
           <button type="button" data-prompt="What services are available?">Services</button>
           <button type="button" data-prompt="How do I book the 60-minute consultation?">Book a Consultation</button>
           <button type="button" data-prompt="How do I buy or license an artwork?">Artwork Shop</button>
+          <button type="button" data-prompt="How can I collaborate with Thomas?">Collaborate</button>
         </div>
         <form class="assistant-form" data-assistant-form>
           <label class="sr-only" for="assistant-input">Ask the concierge</label>
-          <input id="assistant-input" type="text" placeholder="Ask about Thomas Ogun Visuals..." data-assistant-input>
+          <input id="assistant-input" type="text" maxlength="500" autocomplete="off" placeholder="Ask about a service or project…" data-assistant-input>
           <button class="btn btn-primary" type="submit">Ask</button>
         </form>
+        <div class="assistant-footer"><span>Public information only. Please don’t share personal details.</span><button type="button" data-assistant-clear>Clear chat</button></div>
+        <div class="assistant-status" role="status" data-assistant-status></div>
       </div>
     `;
     document.body.appendChild(conciergePanel);
@@ -613,14 +517,15 @@ document.addEventListener("DOMContentLoaded", () => {
         if (!event.shiftKey && document.activeElement === last) {event.preventDefault();first?.focus();}
       });
     }
-    const setPanelState = (panel, isOpen) => {
+    const setPanelState = (panel, isOpen, opener = document.activeElement) => {
       if(panel===conciergePanel&&!isOpen&&!panel.inert)compact();
-      if (isOpen && panel.inert) openers.set(panel, document.activeElement);
-      if (!isOpen && panel.contains(document.activeElement)) openers.get(panel)?.focus();
+      if (isOpen && panel.inert) openers.set(panel, opener);
+      const restore = !isOpen && panel.contains(document.activeElement) ? openers.get(panel) : null;
       panel.inert = !isOpen;
       panel.classList.toggle("open", isOpen);
-      panel.setAttribute("aria-hidden", String(!isOpen));
       document.body.classList.toggle("tool-open", Boolean(document.querySelector(".search-panel.open, .concierge-panel.open")));
+      restore?.focus({preventScroll:true});
+      panel.setAttribute("aria-hidden", String(!isOpen));
     };
 
     const featuredRoutes=["/echoes-of-existence/","/filmsensepro/","/traditional-pencil-art/","/album-campaign-direction/","/editorial-design-gallery/"];
@@ -642,47 +547,66 @@ document.addEventListener("DOMContentLoaded", () => {
         : `<p>No exact result yet. Try exhibition, Aura Manager, AR, cinema or contact.</p>`;
     };
 
-    const addAssistantMessage = (text, type = "bot", action) => {
+    const assistantStatus = conciergePanel.querySelector("[data-assistant-status]");
+    const assistantClear = conciergePanel.querySelector("[data-assistant-clear]");
+    const sessionKey = "tov-concierge-v2";
+    const intro = {text:"Hello! Ask me about Thomas’s work, studio services, consultations or the Artwork Shop.", type:"bot"};
+    const isLocal = url => typeof url === "string" && /^\/(?!\/)[a-z0-9\-/]*(?:#[a-z0-9-]+)?$/i.test(url);
+    let transcript = [], previous = "", pending = false, content;
+    const scrollThread = () => requestAnimationFrame(() => {assistantThread.scrollTop = assistantThread.scrollHeight;});
+    const addAssistantMessage = ({text,type,links = []}) => {
       const message = document.createElement("div");
       message.className = `assistant-message assistant-message-${type}`;
       message.textContent = text;
-      if (action) {
+      for (const action of links.filter(link=>link&&isLocal(link.url)&&typeof link.label==="string").slice(0,2)) {
         const link = document.createElement("a");
         link.className = "assistant-link";
         link.href = action.url;
-        link.textContent = action.cta;
+        link.textContent = action.label;
         message.appendChild(link);
       }
       assistantThread.appendChild(message);
-      assistantThread.scrollTop = assistantThread.scrollHeight;
+      scrollThread();
     };
-
-    const answerConcierge = prompt => {
-      const cleanPrompt = prompt.trim();
-      if (!cleanPrompt) return;
-
-      addAssistantMessage(cleanPrompt, "user");
-      const normalise = text => text.toLowerCase().replace(/[^a-z0-9]+/g," ").trim();
-      const lowerPrompt = " " + normalise(cleanPrompt) + " ";
-      const rankedMatches = conciergeReplies
-        .map(item => ({
-          item,
-          score: item.keys.reduce((total, key) => total + (lowerPrompt.includes(" "+normalise(key)+" ") ? key.length : 0), 0)
-        }))
-        .filter(result => result.score > 0)
-        .sort((a, b) => b.score - a.score);
-      const match = rankedMatches[0]?.item || null;
-      const pageMatch = siteSearchItems.filter(item=>lowerPrompt.includes(" "+normalise(item.title)+" ")).sort((a,b)=>b.title.length-a.title.length)[0];
-      if (match) {
-        addAssistantMessage(match.reply, "bot", { url: match.url, cta: match.cta });
-      } else if(pageMatch){
-        addAssistantMessage(pageMatch.text,"bot",{url:pageMatch.url,cta:pageMatch.title});
-      } else {
-        addAssistantMessage(
-          "I don’t have that detail in the portfolio. You can browse the work by project or contact the studio.",
-          "bot",
-          { url: "/portfolio/", cta: "Open Portfolio" }
-        );
+    const saveConversation = () => {
+      try { sessionStorage.setItem(sessionKey, JSON.stringify({previous, transcript})); } catch {}
+    };
+    try {
+      const saved = JSON.parse(sessionStorage.getItem(sessionKey));
+      if (Array.isArray(saved?.transcript)) {
+        transcript = saved.transcript.filter(m=>m&&["bot","user"].includes(m.type)&&typeof m.text==="string"&&m.text.length<=900)
+          .slice(-24).map(m=>({...m,links:Array.isArray(m.links)?m.links:[]}));
+        previous = typeof saved.previous==="string" ? saved.previous : "";
+      }
+    } catch {}
+    [intro,...transcript].forEach(addAssistantMessage);
+    assistantClear.addEventListener("click", () => {
+      if(pending)return;
+      transcript=[];previous="";
+      try { sessionStorage.removeItem(sessionKey); } catch {}
+      assistantThread.replaceChildren();addAssistantMessage(intro);
+      assistantStatus.textContent="Conversation cleared.";assistantInput.focus();
+    });
+    const loadContent = () => content ||= Promise.all([
+      import("/js/concierge.js?v=1"),
+      fetch("/js/concierge-public-index.json").then(r=>r.ok?r.json():[]).then(v=>Array.isArray(v)?v.slice(0,250):[]).catch(()=>[])
+    ]).catch(error=>{content=undefined;throw error;});
+    const answerConcierge = async prompt => {
+      const text=prompt.trim().slice(0,500);
+      if(!text||pending)return;
+      pending=true;assistantStatus.textContent="Looking up public information…";
+      addAssistantMessage({text,type:"user"});
+      try {
+        const [engine,publications]=await loadContent();
+        const result=engine.answerQuestion(text,{publications,previous});
+        const message={text:result.text,type:"bot",links:result.links};
+        previous=result.id==="private"?"":result.id==="unknown"?previous:result.id;
+        transcript=[...transcript,{text:result.id==="private"?"[Private-information request omitted]":text,type:"user"},message].slice(-24);
+        saveConversation();addAssistantMessage(message);
+      } catch {
+        addAssistantMessage({text:"I couldn’t load the concierge just now. You can still browse services or contact the studio.",type:"bot",links:[{url:"/service-inquiry/",label:"See studio services"},{url:"/contact/",label:"Contact the studio"}]});
+      } finally {
+        pending=false;assistantStatus.textContent="";scrollThread();
       }
     };
 
@@ -690,7 +614,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     document.querySelectorAll("[data-search-toggle]").forEach(button => {
       button.addEventListener("click", () => {
-        setPanelState(searchDialog, true);
+        setPanelState(searchDialog, true, button);
         setPanelState(conciergePanel, false);
         searchInput.focus();
       });
@@ -698,9 +622,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
     document.querySelectorAll("[data-concierge-open]").forEach(button => {
       button.addEventListener("click", () => {
-        setPanelState(conciergePanel, true);
+        setPanelState(conciergePanel, true, button);
         setPanelState(searchDialog, false);
         assistantInput.focus();
+        scrollThread();
       });
     });
 
@@ -720,6 +645,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     assistantForm.addEventListener("submit", event => {
       event.preventDefault();
+      if(pending)return;
       answerConcierge(assistantInput.value);
       assistantInput.value = "";
     });
