@@ -147,7 +147,8 @@ document.addEventListener("DOMContentLoaded", () => {
       "/creative-direction/",
       "/editorial-design-gallery/",
       "/traditional-pencil-art/",
-      "/cinematography/"
+      "/cinematography/",
+      "/showreel/"
     ]);
     const exhibitionPages = new Set(["/exhibition/", "/exhibition-catalogue/"]);
     const explorePages = new Set(["/auramanager/", "/professional-practice/", "/press/", "/artwork-licensing/", "/service-inquiry/"]);
@@ -164,6 +165,7 @@ document.addEventListener("DOMContentLoaded", () => {
           <summary${explorePages.has(currentFile) ? ' class="is-section-current"' : ""}>Explore</summary>
           <ul class="nav-dropdown-menu">
             <li><a href="/cinematography/">Film &amp; Moving Image</a></li>
+            <li><a href="/showreel/">Showreel</a></li>
             <li><a href="/exhibition/">Immersive Art &amp; AR</a></li>
             <li><a href="/prehistoric-survival-game/">Games &amp; Interactive Experiences</a></li>
             <li><a href="/visual-arts/">Visual Arts</a></li>
@@ -303,6 +305,7 @@ document.addEventListener("DOMContentLoaded", () => {
     {title:"Editorial Design Gallery",url:"/editorial-design-gallery/",text:"Artist identities, illustration and album artwork."},
     {title:"HARD LIFE",url:"/creative-direction/#hard-life",text:"Remote creative direction for K. FLOW. Music video in development."},
     {title:"Creative Technology",url:"/creative-technology/",text:"FilmSense Pro, creative planning tools and game development."},
+    {"title":"AI Film & Video Showreel","url":"/showreel/","text":"AI music videos, short film opening and wellness promo."},
     {"title":"Aura Manager","url":"/portfolio/#aura-manager","text":"Creative workspace for ideas, briefs and drafts. Currently under maintenance."},
     {"title":"Echoes of Existence","url":"/echoes-of-existence/","text":"Original African mythological fantasy written and directed by Thomas Ogun."},
     {"title":"From Prompt to Cinema","url":"/education/","text":"Student practice workbook, shot continuity, directing, sound and editing."},
