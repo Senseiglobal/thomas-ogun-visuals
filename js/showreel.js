@@ -11,6 +11,12 @@ for (const film of [...films].sort((a,b) => a.order - b.order)) {
   const time = Math.floor(seconds/60) + ":" + String(seconds%60).padStart(2,"0");
   find("img").src = film.poster;
   find("h3").textContent = film.title;
+  if (film.subtitle) {
+    const subtitle = document.createElement("span");
+    subtitle.className = "reel-subtitle";
+    subtitle.textContent = film.subtitle;
+    find("h3").append(" ", subtitle);
+  }
   find(".eyebrow").textContent = film.category;
   find(".reel-meta").textContent = [time, film.role, film.context].filter(Boolean).join(" · ");
   find(".reel-description").textContent = film.description;
@@ -30,8 +36,9 @@ for (const film of [...films].sort((a,b) => a.order - b.order)) {
     find("article").append(credit);
   }
   error.querySelector("a").href = film.video;
-  button.setAttribute("aria-label", "Play " + film.title + ", " + time);
-  video.setAttribute("aria-label", film.title);
+  const label = find("h3").textContent;
+  button.setAttribute("aria-label", "Play " + label + ", " + time);
+  video.setAttribute("aria-label", label);
   players.push(video);
   video.addEventListener("play", () => {
     for (const other of players) if (other !== video) other.pause();
