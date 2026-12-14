@@ -21,7 +21,7 @@ export default [
     poster: "/assets/showreel/wellness.jpg", video: "/assets/showreel/wellness.mp4"
   },
   {
-    title: "Echoes of Existence — Opening Scene", category: "Short Film", orientation: "horizontal",
+    title: "Echoes of Existence", subtitle: "Opening Scene", category: "Short Film", orientation: "horizontal",
     platform: "TapNow.ai",
     runtime: 95.086, role: "Direction · Thomas Ogun", order: 1,
     description: "A tense encounter on a misty riverbank gives way to a quiet exchange in warm afternoon light.",

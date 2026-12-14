@@ -199,6 +199,7 @@ html[data-theme] .tov-site :is(.site-footer,.nav-menu) a:is(:hover,:focus-visibl
 .studio-feature figure img{display:block;width:100%;height:auto;border-radius:var(--radius-card)!important}
 .studio-feature figcaption{margin-top:.8rem;color:var(--muted);font-size:.9rem;line-height:1.55}
 .studio-feature figcaption a{color:var(--ink);text-decoration:underline;text-underline-offset:.18em}
+.tov-site .critic-entry p a[href="/press/"]{color:var(--accent);text-decoration:underline;text-underline-offset:.18em}
 .studio-feature h2{font-size:clamp(2.5rem,5.3vw,5rem);margin:.3em 0 .15em}
 .studio-feature .studio-feature-headline{font:italic clamp(1.25rem,2vw,1.7rem)/1.25 var(--serif);color:var(--ink);text-wrap:balance}
 .studio-feature-actions{display:flex;align-items:center;flex-wrap:wrap;gap:1rem 1.5rem;margin-top:1.5rem}

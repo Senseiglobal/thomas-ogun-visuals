@@ -15,6 +15,16 @@
 .reel-player :focus-visible { outline:3px solid #d4b578; outline-offset:-5px; }
 .reel article .eyebrow { margin:24px 0 10px; }
 .reel h3 { font-size:clamp(1.8rem,2.6vw,3rem); line-height:1.12; text-wrap:balance; }
+.reel h3 .reel-subtitle {
+  display: block;
+  margin-top: 6px;
+  font-size: clamp(1rem, 1.45vw, 1.25rem);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: normal;
+  line-height: 1.35;
+  color: var(--muted);
+}
 .reel-meta { font-weight:600; margin:10px 0; }
 .reel-description { max-width:65ch; line-height:1.65; }
 .reel article { display:flex; flex-direction:column; min-width:0; }
