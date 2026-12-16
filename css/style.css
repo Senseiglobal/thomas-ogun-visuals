@@ -2325,7 +2325,8 @@ button {
 .concierge-card {
   bottom: 18px;
   display: grid;
-  gap: 16px;
+  grid-template-rows: auto minmax(0, 1fr) auto auto auto auto;
+  gap: 12px;
   max-height: calc(100vh - 36px);
   max-width: min(430px, calc(100vw - 28px));
   padding: 22px;
@@ -2352,9 +2353,12 @@ button {
 
 .assistant-thread {
   display: grid;
+  align-content: start;
   gap: 10px;
-  max-height: 280px;
+  min-height: 0;
+  min-width: 0;
   overflow-y: auto;
+  overscroll-behavior: contain;
   padding-right: 4px;
 }
 
@@ -2363,6 +2367,7 @@ button {
   color: var(--ink);
   font-size: 0.94rem;
   line-height: 1.48;
+  overflow-wrap: anywhere;
   padding: 12px 14px;
 }
 
@@ -2415,6 +2420,12 @@ button {
 .assistant-form .btn {
   min-height: 52px;
 }
+
+.assistant-form input {min-width:0;width:100%;font-size:1rem;}
+.assistant-footer {display:flex;align-items:center;justify-content:space-between;gap:8px 12px;flex-wrap:wrap;color:var(--muted);font-size:.79rem;line-height:1.35}
+.assistant-footer button {background:none;border:0;color:var(--ink);font:inherit;text-decoration:underline;padding:6px 0;cursor:pointer;}
+.assistant-status {color:var(--muted);font-size:.87rem;}
+.assistant-status:empty {display:none;}
 
 /* Soft corner system: keep visible UI edges between 8-12pt across the site. */
 .project-card,
